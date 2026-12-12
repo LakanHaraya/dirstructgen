@@ -12,7 +12,13 @@ def generate_tree(
     ignore_patterns: set[str],
     include_name: str | None = None,
 ) -> list[str]:
-    """Bumuo ng tree lines para sa `start_path`."""
+    """Bumuo ng tree lines para sa `start_path`.
+
+    Ang mga symlink ay ipinapakita kasama ang ``-> target`` marker pero
+    HINDI sinusundan — para iwasan ang infinite loop sa circular symlinks.
+    Ang top-level na ``start_path`` mismo (kung symlink man) ay sinusundan
+    pa rin, dahil iyon ang tahasang hiniling ng user.
+    """
     lines: list[str] = []
 
     def walk(dir_path: str, prefix: str = "") -> None:
@@ -31,6 +37,16 @@ def generate_tree(
             full = os.path.join(dir_path, entry)
             is_last = i == len(filtered) - 1
             connector = "└── " if is_last else "├── "
+
+            # Symlink: ipakita pero huwag sundan (iwas infinite loop)
+            if os.path.islink(full):
+                try:
+                    target = os.readlink(full)
+                    lines.append(prefix + connector + entry + " -> " + target)
+                except OSError:
+                    lines.append(prefix + connector + entry + " -> ?")
+                continue
+
             lines.append(prefix + connector + entry)
 
             if os.path.isdir(full):
