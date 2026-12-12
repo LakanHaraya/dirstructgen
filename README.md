@@ -1,5 +1,7 @@
 # DirStructGen (`tangkay`)
 
+[![CI](https://github.com/LakanHaraya/dirstructgen/actions/workflows/ci.yml/badge.svg)](https://github.com/LakanHaraya/dirstructgen/actions/workflows/ci.yml)
+
 Matalinong tagalatag ng estruktura ng direktoryo sa Markdown. Zero dependencies.
 
 ## Mabilisang Simula
