@@ -43,7 +43,7 @@ def load_gitignore(root: str) -> set[str]:
 
     patterns: set[str] = set()
     try:
-        with open(path, "r", encoding="utf-8") as f:
+        with open(path, encoding="utf-8") as f:
             for line in f:
                 line = line.strip()
                 if not line or line.startswith("#"):
