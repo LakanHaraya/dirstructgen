@@ -1,0 +1,177 @@
+"""Command-line interface for dirstructgen."""
+
+from __future__ import annotations
+
+import argparse
+import os
+import sys
+
+from dirstructgen import i18n
+from dirstructgen.core import generate_tree, save_markdown
+from dirstructgen.help import (
+    print_context_help,
+    print_full_help,
+    print_option_help,
+    print_quick_help,
+    print_version,
+)
+from dirstructgen.ignore import DEFAULT_IGNORE, load_gitignore
+
+
+def _build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        description=i18n._("app.tagline"),
+        add_help=False,
+    )
+    parser.add_argument(
+        "-p",
+        "--path",
+        "--landas",
+        dest="path",
+        default=".",
+        help=i18n._("opt.path"),
+    )
+    parser.add_argument(
+        "-o",
+        "--output",
+        "--labas",
+        dest="output",
+        default="DIREKTORYO.md",
+        help=i18n._("opt.output"),
+    )
+    parser.add_argument(
+        "-i",
+        "--ignore",
+        "--balewala",
+        dest="ignore",
+        nargs="*",
+        default=[],
+        help=i18n._("opt.ignore"),
+    )
+    parser.add_argument(
+        "-t",
+        "--title",
+        "--pamagat",
+        dest="title",
+        default=None,
+        help=i18n._("opt.title"),
+    )
+    parser.add_argument(
+        "--no-gitignore",
+        "--huwag-gitignore",
+        dest="no_gitignore",
+        action="store_true",
+        help=i18n._("opt.no_gitignore"),
+    )
+    parser.add_argument(
+        "--include-output",
+        "--isama-output",
+        dest="include_output",
+        action="store_true",
+        help=i18n._("opt.include_output"),
+    )
+    parser.add_argument(
+        "--lang",
+        "--wika",
+        dest="lang",
+        default="auto",
+        help=i18n._("opt.lang"),
+    )
+    parser.add_argument(
+        "--verbose",
+        dest="verbose",
+        action="store_true",
+        help=i18n._("opt.verbose"),
+    )
+    parser.add_argument(
+        "-v",
+        "--version",
+        "--bersyon",
+        dest="version",
+        action="store_true",
+        help=i18n._("opt.version"),
+    )
+    parser.add_argument(
+        "-h",
+        "--help",
+        "--tulong",
+        dest="help",
+        action="store_true",
+        help=i18n._("opt.help"),
+    )
+    return parser
+
+
+def _configure_language(argv: list[str]) -> None:
+    pre = argparse.ArgumentParser(add_help=False)
+    pre.add_argument("--lang", "--wika", dest="lang", default="auto")
+    pre_args, _ = pre.parse_known_args(argv)
+
+    lang = pre_args.lang if pre_args.lang != "auto" else i18n.detect_language()
+    if not i18n.set_language(lang):
+        i18n.set_language("en")
+
+
+def _handle_help(argv: list[str]) -> bool:
+    for i, tok in enumerate(argv):
+        if tok in ("-h", "--help", "--tulong"):
+            following = argv[i + 1] if i + 1 < len(argv) else None
+            if following and not following.startswith("-"):
+                print_option_help(following)
+            else:
+                print_full_help()
+            return True
+    return False
+
+
+def main(argv: list[str] | None = None) -> int:
+    argv = argv if argv is not None else sys.argv[1:]
+
+    # Register locales (side effect)
+    from dirstructgen import locales  # noqa: F401
+
+    _configure_language(argv)
+
+    if argv and argv[0] == "?":
+        print_quick_help()
+        return 0
+
+    if _handle_help(argv):
+        return 0
+
+    parser = _build_parser()
+    args = parser.parse_args(argv)
+
+    if args.version:
+        print_version()
+        return 0
+
+    if not os.path.exists(args.path):
+        print(i18n._("error.path_not_found", path=args.path), file=sys.stderr)
+        return 1
+    if not os.path.isdir(args.path):
+        print(i18n._("error.path_not_dir", path=args.path), file=sys.stderr)
+        return 1
+
+    # Build ignore set
+    patterns = set(DEFAULT_IGNORE)
+    if not args.no_gitignore:
+        patterns |= load_gitignore(args.path)
+    patterns |= set(args.ignore)
+
+    # Include/exclude output file
+    output_name = os.path.basename(args.output)
+    if args.include_output:
+        include_name = output_name
+    else:
+        patterns = patterns | {output_name}
+        include_name = None
+
+    if args.verbose:
+        print_context_help(args)
+
+    tree = generate_tree(args.path, patterns, include_name=include_name)
+    title = args.title or i18n._("default.title")
+    save_markdown(tree, args.output, title)
+    print(i18n._("success.created", path=args.output))
+    return 0

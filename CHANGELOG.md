@@ -1,0 +1,97 @@
+# Talaan ng mga Pagbabago
+
+Lahat ng mahahalagang pagbabago sa proyektong ito ay itatala sa file na ito.
+
+Ang format ay batay sa [Keep a Changelog](https://keepachangelog.com/),
+at ang proyektong ito ay sumusunod sa [Semantic Versioning](https://semver.org/).
+
+---
+
+## [Hindi pa nailalabas]
+
+### Planado
+- Suporta sa nested `.gitignore` (subdirectory level)
+- Wildcard patterns sa `.gitignore` (`**/node_modules`)
+- Negation patterns (`!important.log`)
+- `--max-depth` na flag
+- JSON at TXT output format
+- `--dirs-only` at `--files-only` na flag
+
+---
+
+## [0.2.0] — 2026-12-12
+
+### Nadagdag
+- Flat package layout (`dirstructgen/`, walang `src/`) — tugma sa LNDH engineering philosophy
+- CLI na may **English + Filipino flag aliases**:
+  - `--path` / `--landas`
+  - `--output` / `--labas`
+  - `--ignore` / `--balewala`
+  - `--title` / `--pamagat`
+  - `--no-gitignore` / `--huwag-gitignore`
+  - `--include-output` / `--isama-output`
+  - `--lang` / `--wika`
+  - `--version` / `--bersyon`
+  - `--help` / `--tulong`
+- Dict-based i18n (English at Filipino) — zero dependencies, walang gettext
+- Auto-detection ng wika gamit ang env vars: `LNDH_LANG` → `LANGUAGE` → `LC_ALL` → `LC_MESSAGES` → `LANG` → `en`
+- Entry points: `dirstructgen` at `tangkay` (parehong command)
+- `pyproject.toml` para sa `pip install -e .`
+- 9 na smoke test gamit ang `pytest`
+- VSCode configs (`.vscode/settings.json`, `.vscode/launch.json`)
+- MIT license
+- `CHANGELOG.md` (ang file na ito)
+
+### Inayos
+- **Tinanggal ang context-help noise** — dati, bawat invocation ay nagpi-print ng 15-linyang help box; ngayon, `--verbose` lang
+- **Napuno na ang `DEFAULT_IGNORE`** — dating walang laman, ngayon may 15+ entries kasama ang `.pio` (mahalaga para sa LNDH/PlatformIO), `.git`, `__pycache__`, `node_modules`, `.venv`, atbp.
+- **Suporta sa `fnmatch` glob** — dating exact-match lang ang `should_ignore()`, kaya hindi gumagana ang `*.pyc`; ngayon, gumagana na
+- **Inayos ang success message** — dating "Nalikha ang direktoryo" (mali, file ang nilikha); ngayon "Nalikha: \<path>"
+- **Inayos ang `--include-output` timing** — dating gumagawa ng empty file para lang lumitaw sa tree; ngayon, direktang ipinapasa sa `generate_tree()` bilang `include_name`
+- **Nadagdag ang path validation** — may malinaw na error kung wala ang path o hindi direktoryo
+- **Inayos ang `--help <option>`** — gumagana na para sa lahat ng option, kasama ang Filipino aliases
+
+### Tinanggal
+- `dirstructgen.cmd` (Windows-only wrapper) — pinalitan ng `pip install -e .` na nagbibigay ng `dirstructgen` command sa lahat ng platforms
+- Dead code: `print_detailed_help()`, `output_exclude` comments, `touch_output_file()` (ipinalit sa logic sa `save_markdown()`)
+- Duplicate argv parsing sa `dirstructgen_help.py` — isang source of truth na lang (`argparse`)
+
+### Nabago
+- Estruktura ng file: 5 flat scripts → 11 na file sa isang package
+- `print_context_help` ay `--verbose`-only na (dating bawat run)
+- Default title ay sumusunod sa `--lang` (English: "Directory Structure", Filipino: "Estruktura ng Direktoryo")
+
+---
+
+## [0.1.0] — 2025-07-06
+
+### Nadagdag
+- Inisyal na bersiyon
+- Simpleng tree generation (recursive)
+- Markdown output
+- `.gitignore` loading (root-only)
+- Custom ignore patterns via `-i`
+- Custom title via `-t`
+- `--no-gitignore` flag
+- `--include-output` flag
+- Help system (`?`, `--help`, `--help <option>`)
+- Version display (`-v`)
+- Windows batch wrapper (`dirstructgen.cmd`)
+
+---
+
+## Paano Mag-ambag sa Talaang Ito
+
+Sa bawat pull request, idagdag ang iyong pagbabago sa seksiyong
+`[Hindi pa nailalabas]` sa ilalim ng tamang kategorya:
+
+- **Nadagdag** — bagong katangian
+- **Inayos** — pag-aayos ng bug
+- **Nabago** — pagbabago sa umiiral na behavior
+- **Tinanggal** — tinanggal na katangian
+- **Lulumain** — (deprecated) malapit nang tanggalin
+- **Seguridad** — pag-aayos ng vulnerability
+
+Kapag naglabas ng bagong bersiyon, palitan ang `[Hindi pa nailalabas]`
+ng `[X.Y.Z] — YYYY-MM-DD` at gumawa ng bagong `[Hindi pa nailalabas]`
+sa itaas.

@@ -1,0 +1,28 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Run dirstructgen (help)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "dirstructgen",
+            "args": [
+                "--help"
+            ],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "Run dirstructgen (current folder)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "dirstructgen",
+            "args": [
+                "-o",
+                "DIREKTORYO.md"
+            ],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}"
+        }
+    ]
+}
