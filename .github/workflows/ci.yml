@@ -14,8 +14,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: ubuntu-latest
+          # Python 3.9: i-pin sa ubuntu-24.04 dahil walang 3.9 build sa 26.04
+          - os: ubuntu-24.04
             python-version: "3.9"
+          # Python 3.11 at 3.12: ok pa rin sa ubuntu-latest (26.04)
           - os: ubuntu-latest
             python-version: "3.11"
           - os: ubuntu-latest
@@ -25,10 +27,10 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
 
