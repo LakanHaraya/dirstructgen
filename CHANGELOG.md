@@ -19,6 +19,19 @@ at ang proyektong ito ay sumusunod sa [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [0.2.1] — 2026-12-13
+
+### Inayos
+- **Symlink infinite loop** — ang `generate_tree()` ay hindi na sumusunod sa mga symlink; ipinapakita na lang ang `-> target` marker. Dati, ang circular symlink (hal. `A/back_ref -> A`) ay nagdudulot ng hang o `RecursionError`.
+- **UP015** — tinanggal ang redundant na mode argument sa `open()` (`ignore.py`).
+
+### Nadagdag
+- GitHub Actions CI — lint, format, at tests sa Ubuntu (Python 3.9, 3.11, 3.12) at Windows (3.11).
+- CI badge sa README.
+- 3 bagong symlink test (`tests/test_symlink.py`) — may auto-skip sa mga platform na walang symlink privileges.
+
+---
+
 ## [0.2.0] — 2026-12-12
 
 ### Nadagdag
