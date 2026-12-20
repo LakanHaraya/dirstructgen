@@ -114,7 +114,7 @@ def _configure_language(argv: list[str]) -> None:
 
     lang = pre_args.lang if pre_args.lang != "auto" else i18n.detect_language()
     if not i18n.set_language(lang):
-        i18n.set_language("en")
+        i18n.set_language("fil")
 
 
 def _handle_help(argv: list[str]) -> bool:

@@ -96,3 +96,52 @@ def test_handle_help_with_topic():
 def test_handle_help_no_help_flag():
     assert _handle_help(["-l", "src/"]) is False
     assert _handle_help([]) is False
+
+
+# ---------- _configure_language default (Filipino-first) ----------
+
+
+def test_configure_language_default_fil(monkeypatch):
+    """Walang flag, walang LNDH_LANG → Filipino (Filipino-first default)."""
+    from dirstructgen import i18n, locales  # noqa: F401
+    from dirstructgen.cli import _configure_language
+
+    monkeypatch.delenv("LNDH_LANG", raising=False)
+    _configure_language([])
+    assert i18n.get_language() == "fil"
+
+
+def test_configure_language_default_fil_even_with_system_lang(monkeypatch):
+    """LANG=en_US ay hindi makakaapekto — Filipino pa rin default."""
+    from dirstructgen import i18n, locales  # noqa: F401
+    from dirstructgen.cli import _configure_language
+
+    monkeypatch.delenv("LNDH_LANG", raising=False)
+    monkeypatch.setenv("LANG", "en_US.UTF-8")
+
+    _configure_language([])
+    assert i18n.get_language() == "fil"
+
+
+def test_configure_language_explicit_en(monkeypatch):
+    """-k en → English, kahit Filipino-first."""
+    from dirstructgen import i18n, locales  # noqa: F401
+    from dirstructgen.cli import _configure_language
+
+    for var in ("LNDH_LANG", "LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"):
+        monkeypatch.delenv(var, raising=False)
+
+    _configure_language(["-k", "en"])
+    assert i18n.get_language() == "en"
+
+
+def test_configure_language_invalid_falls_back_to_fil(monkeypatch):
+    """Invalid language code → fallback sa Filipino (Filipino-first)."""
+    from dirstructgen import i18n, locales  # noqa: F401
+    from dirstructgen.cli import _configure_language
+
+    for var in ("LNDH_LANG", "LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"):
+        monkeypatch.delenv(var, raising=False)
+
+    _configure_language(["-k", "xyz"])
+    assert i18n.get_language() == "fil"
