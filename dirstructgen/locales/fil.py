@@ -1,16 +1,19 @@
-"""Filipino strings for dirstructgen."""
+"""
+dirstructgen/locales/fil.py
+Filipino strings for dirstructgen.
+"""
 
 STRINGS = {
     "app.tagline": "Matalinong tagalatag ng estruktura ng direktoryo sa Markdown",
     "default.title": "Estruktura ng Direktoryo",
-    "help.quick.title": "DirStructGen - Mabilisang Tulong",
+    "help.quick.title": "Sangaylikha - Mabilisang Tulong",
     "help.quick.subtitle": "Simpleng tagagawa ng puno ng direktoryo",
     "help.quick.usage_header": "Pangunahing paggamit:",
     "help.quick.flags_header": "Karaniwang flag:",
     "help.quick.more_header": "Karagdagang tulong:",
-    "help.full.title": "DirStructGen - Detalyadong Tulong",
+    "help.full.title": "Sangaylikha - Detalyadong Tulong",
     "help.full.description": "Gumagawa ng Markdown tree structure para sa isang proyekto.",
-    "help.full.options_header": "Mga opsyon:",
+    "help.full.options_header": "Mga opsiyon:",
     "help.full.examples_header": "Mga halimbawa:",
     "opt.path": "Target na direktoryo (default: kasalukuyang direktoryo)",
     "opt.output": "Output markdown file (default: DIREKTORYO.md)",
@@ -20,14 +23,14 @@ STRINGS = {
     "opt.include_output": "Isama ang output file sa tree",
     "opt.lang": "Wika ng interface (en, fil)",
     "opt.verbose": "Ipakita ang context help bago tumakbo",
-    "opt.version": "Ipakita ang bersyon",
+    "opt.version": "Ipakita ang bersiyon",
     "opt.help": "Ipakita ang tulong",
-    "ctx.title": "DirStructGen - Tulong sa Konteksto",
+    "ctx.title": "Sangaylikha - Tulong sa Konteksto",
     "ctx.flags_used": "Mga flag na ginamit:",
     "success.created": "Nalikha: {path}",
     "error.path_not_found": "Error: hindi natagpuan ang path: {path}",
     "error.path_not_dir": "Error: hindi direktoryo: {path}",
-    "error.unknown_option": "Hindi kilalang opsyon: {option}",
+    "error.unknown_option": "Hindi kilalang opsiyon: {option}",
     "label.path": "Landas",
     "label.output": "Output",
     "label.ignore": "Mga ignore pattern",
@@ -39,4 +42,7 @@ STRINGS = {
     "label.yes": "oo",
     "label.no": "hindi",
     "label.none": "(wala)",
+    "version.label": "Bersiyon",
+    "version.python": "Python",
+    "version.license": "Lisensya",
 }

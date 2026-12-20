@@ -1,14 +1,17 @@
-"""English strings for dirstructgen."""
+"""
+dirstructgen/locales/en.py
+English strings for dirstructgen.
+"""
 
 STRINGS = {
     "app.tagline": "Smart directory structure layout in Markdown",
     "default.title": "Directory Structure",
-    "help.quick.title": "DirStructGen - Quick Help",
+    "help.quick.title": "Sangaylikha - Quick Help",
     "help.quick.subtitle": "Simple directory tree generator",
     "help.quick.usage_header": "Basic usage:",
     "help.quick.flags_header": "Common flags:",
     "help.quick.more_header": "More help:",
-    "help.full.title": "DirStructGen - Detailed Help",
+    "help.full.title": "Sangaylikha - Detailed Help",
     "help.full.description": "Generates a Markdown tree structure for a project.",
     "help.full.options_header": "Options:",
     "help.full.examples_header": "Examples:",
@@ -22,7 +25,7 @@ STRINGS = {
     "opt.verbose": "Show context help before running",
     "opt.version": "Show version information",
     "opt.help": "Show help message",
-    "ctx.title": "DirStructGen - Context Help",
+    "ctx.title": "Sangaylikha - Context Help",
     "ctx.flags_used": "Flags used:",
     "success.created": "Created: {path}",
     "error.path_not_found": "Error: path not found: {path}",
@@ -39,4 +42,7 @@ STRINGS = {
     "label.yes": "yes",
     "label.no": "no",
     "label.none": "(none)",
+    "version.label": "VERSION",
+    "version.python": "Python",
+    "version.license": "License",
 }

@@ -1,4 +1,7 @@
-"""Simple dict-based i18n for dirstructgen — zero dependencies."""
+"""
+dirstructgen/i18n.py
+Simple dict-based i18n for dirstructgen — zero dependencies.
+"""
 
 from __future__ import annotations
 
@@ -39,13 +42,19 @@ def set_language(code: str) -> bool:
 
 
 def detect_language() -> str:
-    for var in ("LNDH_LANG", "LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"):
-        val = os.environ.get(var)
-        if val:
-            normalized = _normalize(val)
-            if normalized in _LOCALES:
-                return normalized
-    return "en"
+    """Filipino ang default; LNDH_LANG lang ang override.
+
+    Hindi nito ginagamit ang system-level locale vars (LANG, LC_ALL,
+    LC_MESSAGES, LANGUAGE) dahil Filipino-first na tool ito para sa
+    personal na paggamit. Kung gusto ng English, i-set ang LNDH_LANG=en
+    o gamitin ang -k en flag.
+    """
+    val = os.environ.get("LNDH_LANG")
+    if val:
+        normalized = _normalize(val)
+        if normalized in _LOCALES:
+            return normalized
+    return "fil"
 
 
 def get_language() -> str:

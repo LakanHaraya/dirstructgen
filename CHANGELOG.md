@@ -19,6 +19,60 @@ at ang proyektong ito ay sumusunod sa [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [0.3.0] — 2026-12-21
+
+### ⚠️ Bumabasag na Pagbabago
+
+- **Filipino-first pivot.** Filipino na ang default na wika. Para sa
+  English: `-k en` o `LNDH_LANG=en`.
+- **Bagong primary command: `sangaylikha`.** Ang `dirstructgen` ay
+  nananatiling English alias; ang `tangkay` ay tinanggal.
+- **Bagong short flags (Filipino-first).** Ito ang mga pagbabago:
+  - `-l` = `--landas` (dating `-p`)
+  - `-b` = `--labas` (dating `-o`)
+  - `-w` = `--balewala` (dating `-i`)
+  - `-p` = `--pamagat` (dating `-t`)
+  - `-t` = `--tulong` (dating `-h`; ang `-h` ay nananatiling compatible)
+  - `-k` = `--wika` (bago)
+- **Tinanggal ang English short flags** `-o` at `-i`. Gamitin ang
+  `--output` / `--ignore` long form.
+- **System locale vars ay hindi na ginagamit** (`LANG`, `LC_ALL`,
+  `LC_MESSAGES`, `LANGUAGE`). Ang `LNDH_LANG` lamang ang override.
+
+### Nadagdag
+
+- Bagong short flag `-k` para sa `--wika`.
+- Bagong short flag `-l` para sa `--landas`.
+- Bagong short flag `-b` para sa `--labas`.
+- Bagong short flag `-w` para sa `--balewala`.
+- Bagong short flag `-p` para sa `--pamagat`.
+- Bagong short flag `-t` para sa `--tulong`.
+- `[project.optional-dependencies]` dev group: `pip install -e ".[dev]"`.
+- Python 3.15 at macOS sa CI matrix (6 na jobs).
+- Bagong `tests/test_cli.py` na may 18 na tests.
+- 3 bagong tests sa `tests/test_core.py` para sa i18n detection.
+
+### Inayos
+
+- Ruff format sa 13 files (docstring indentation).
+
+### Tinanggal
+
+- `tangkay` command (Filipino alias sa v0.2.1).
+- English short flags `-o` at `-i`.
+- `LANG`, `LC_ALL`, `LC_MESSAGES`, `LANGUAGE` sa auto-detection.
+
+### Migration mula v0.2.1
+
+- `dirstructgen -p src/` → `sangaylikha -l src/` (o `dirstructgen --path src/`)
+- `dirstructgen -o out.md` → `sangaylikha -b out.md` (o `dirstructgen --output out.md`)
+- `dirstructgen -i build` → `sangaylikha -w build` (o `dirstructgen --ignore build`)
+- `dirstructgen -t "Title"` → `sangaylikha -p "Title"` (o `dirstructgen --title "Title"`)
+- `tangkay` → `sangaylikha`
+- Default output: Filipino (para English: `-k en` o `LNDH_LANG=en`)
+
+---
+
 ## [0.2.1] — 2026-12-13
 
 ### Inayos

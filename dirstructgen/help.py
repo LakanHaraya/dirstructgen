@@ -1,4 +1,7 @@
-"""Help display functions."""
+"""
+dirstructgen/help.py
+Help display functions.
+"""
 
 from __future__ import annotations
 
@@ -14,25 +17,29 @@ def _header(title: str) -> None:
     print()
 
 
+def _flag_line(flags: str, desc: str) -> None:
+    print(f"    {flags:<28} {desc}")
+
+
 def print_quick_help() -> None:
     _header(_("help.quick.title"))
     print(f"  {_('help.quick.subtitle')}\n")
     print(_("help.quick.usage_header"))
-    print("    dirstructgen")
-    print("    dirstructgen -p src/")
-    print("    dirstructgen -o docs/STRUCTURE.md")
-    print("    dirstructgen --lang fil --landas src/")
+    print("    sangaylikha")
+    print("    sangaylikha -l src/")
+    print("    sangaylikha -b docs/STRUKTURA.md")
+    print("    sangaylikha -k fil -l src/")
     print()
     print(_("help.quick.flags_header"))
-    print("    -p, --path, --landas       " + _("opt.path"))
-    print("    -o, --output, --labas      " + _("opt.output"))
-    print("    -i, --ignore, --balewala   " + _("opt.ignore"))
-    print("    -t, --title, --pamagat     " + _("opt.title"))
+    _flag_line("-l, --landas", _("opt.path"))
+    _flag_line("-b, --labas", _("opt.output"))
+    _flag_line("-w, --balewala", _("opt.ignore"))
+    _flag_line("-p, --pamagat", _("opt.title"))
     print()
     print(_("help.quick.more_header"))
-    print("    dirstructgen --help")
-    print("    dirstructgen --help path")
-    print("    dirstructgen --version")
+    print("    sangaylikha --tulong")
+    print("    sangaylikha --tulong landas")
+    print("    sangaylikha --bersyon")
     print()
 
 
@@ -41,21 +48,21 @@ def print_full_help() -> None:
     print(_("help.full.description"))
     print()
     print(_("help.full.options_header"))
-    print("    -p, --path, --landas       " + _("opt.path"))
-    print("    -o, --output, --labas      " + _("opt.output"))
-    print("    -i, --ignore, --balewala   " + _("opt.ignore"))
-    print("    -t, --title, --pamagat     " + _("opt.title"))
-    print("    --no-gitignore, --huwag-gitignore   " + _("opt.no_gitignore"))
-    print("    --include-output, --isama-output    " + _("opt.include_output"))
-    print("    --lang, --wika             " + _("opt.lang"))
-    print("    --verbose                  " + _("opt.verbose"))
-    print("    -v, --version, --bersyon   " + _("opt.version"))
-    print("    -h, --help, --tulong       " + _("opt.help"))
+    _flag_line("-l, --landas", _("opt.path"))
+    _flag_line("-b, --labas", _("opt.output"))
+    _flag_line("-w, --balewala", _("opt.ignore"))
+    _flag_line("-p, --pamagat", _("opt.title"))
+    _flag_line("--huwag-gitignore", _("opt.no_gitignore"))
+    _flag_line("--isama-output", _("opt.include_output"))
+    _flag_line("-k, --wika", _("opt.lang"))
+    _flag_line("--verbose", _("opt.verbose"))
+    _flag_line("-v, --bersyon", _("opt.version"))
+    _flag_line("-t, --tulong", _("opt.help"))
     print()
     print(_("help.full.examples_header"))
-    print("    dirstructgen -p src/ -o docs/STRUCTURE.md")
-    print("    dirstructgen --lang fil --landas src/")
-    print("    dirstructgen --no-gitignore -o FULL_TREE.md")
+    print("    sangaylikha -l src/ -b docs/STRUKTURA.md")
+    print("    sangaylikha -k fil -l src/")
+    print("    sangaylikha --huwag-gitignore -b FULL_TREE.md")
     print()
 
 
@@ -78,31 +85,31 @@ def print_context_help(args) -> None:
 def print_version() -> None:
     print()
     print("=" * 33)
-    print("           DirStructGen")
-    print("   Directory Structure Generator")
+    print("           Sangaylikha")
+    print(f"   {_('app.tagline')}")
     print("=" * 33)
     print()
-    print(f"VERSION :  {__version__}")
-    print("Python  :  3.11+")
-    print("License :  MIT")
+    print(f"{_('version.label')} :  {__version__}")
+    print(f"{_('version.python')} :  3.9+")
+    print(f"{_('version.license')} :  MIT")
     print()
 
 
 _OPTION_HELP: dict[str, tuple[str, str]] = {
-    "path": ("-p, --path, --landas", "opt.path"),
-    "landas": ("-p, --path, --landas", "opt.path"),
-    "output": ("-o, --output, --labas", "opt.output"),
-    "labas": ("-o, --output, --labas", "opt.output"),
-    "ignore": ("-i, --ignore, --balewala", "opt.ignore"),
-    "balewala": ("-i, --ignore, --balewala", "opt.ignore"),
-    "title": ("-t, --title, --pamagat", "opt.title"),
-    "pamagat": ("-t, --title, --pamagat", "opt.title"),
-    "lang": ("--lang, --wika", "opt.lang"),
-    "wika": ("--lang, --wika", "opt.lang"),
-    "version": ("-v, --version, --bersyon", "opt.version"),
-    "bersyon": ("-v, --version, --bersyon", "opt.version"),
-    "help": ("-h, --help, --tulong", "opt.help"),
-    "tulong": ("-h, --help, --tulong", "opt.help"),
+    "landas": ("-l, --landas", "opt.path"),
+    "path": ("-l, --landas", "opt.path"),
+    "labas": ("-b, --labas", "opt.output"),
+    "output": ("-b, --labas", "opt.output"),
+    "balewala": ("-w, --balewala", "opt.ignore"),
+    "ignore": ("-w, --balewala", "opt.ignore"),
+    "pamagat": ("-p, --pamagat", "opt.title"),
+    "title": ("-p, --pamagat", "opt.title"),
+    "wika": ("-k, --wika", "opt.lang"),
+    "lang": ("-k, --wika", "opt.lang"),
+    "bersyon": ("-v, --bersyon", "opt.version"),
+    "version": ("-v, --bersyon", "opt.version"),
+    "tulong": ("-t, --tulong", "opt.help"),
+    "help": ("-t, --tulong", "opt.help"),
 }
 
 

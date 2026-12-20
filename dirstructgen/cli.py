@@ -1,4 +1,7 @@
-"""Command-line interface for dirstructgen."""
+"""
+dirstructgen/cli.py
+Command-line interface for dirstructgen.
+"""
 
 from __future__ import annotations
 
@@ -24,55 +27,56 @@ def _build_parser() -> argparse.ArgumentParser:
         add_help=False,
     )
     parser.add_argument(
-        "-p",
-        "--path",
+        "-l",
         "--landas",
+        "--path",
         dest="path",
         default=".",
         help=i18n._("opt.path"),
     )
     parser.add_argument(
-        "-o",
-        "--output",
+        "-b",
         "--labas",
+        "--output",
         dest="output",
         default="DIREKTORYO.md",
         help=i18n._("opt.output"),
     )
     parser.add_argument(
-        "-i",
-        "--ignore",
+        "-w",
         "--balewala",
+        "--ignore",
         dest="ignore",
         nargs="*",
         default=[],
         help=i18n._("opt.ignore"),
     )
     parser.add_argument(
-        "-t",
-        "--title",
+        "-p",
         "--pamagat",
+        "--title",
         dest="title",
         default=None,
         help=i18n._("opt.title"),
     )
     parser.add_argument(
-        "--no-gitignore",
         "--huwag-gitignore",
+        "--no-gitignore",
         dest="no_gitignore",
         action="store_true",
         help=i18n._("opt.no_gitignore"),
     )
     parser.add_argument(
-        "--include-output",
         "--isama-output",
+        "--include-output",
         dest="include_output",
         action="store_true",
         help=i18n._("opt.include_output"),
     )
     parser.add_argument(
-        "--lang",
+        "-k",
         "--wika",
+        "--lang",
         dest="lang",
         default="auto",
         help=i18n._("opt.lang"),
@@ -85,16 +89,17 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "-v",
-        "--version",
         "--bersyon",
+        "--version",
         dest="version",
         action="store_true",
         help=i18n._("opt.version"),
     )
     parser.add_argument(
+        "-t",
         "-h",
-        "--help",
         "--tulong",
+        "--help",
         dest="help",
         action="store_true",
         help=i18n._("opt.help"),
@@ -104,17 +109,17 @@ def _build_parser() -> argparse.ArgumentParser:
 
 def _configure_language(argv: list[str]) -> None:
     pre = argparse.ArgumentParser(add_help=False)
-    pre.add_argument("--lang", "--wika", dest="lang", default="auto")
+    pre.add_argument("-k", "--wika", "--lang", dest="lang", default="auto")
     pre_args, _ = pre.parse_known_args(argv)
 
     lang = pre_args.lang if pre_args.lang != "auto" else i18n.detect_language()
     if not i18n.set_language(lang):
-        i18n.set_language("en")
+        i18n.set_language("fil")
 
 
 def _handle_help(argv: list[str]) -> bool:
     for i, tok in enumerate(argv):
-        if tok in ("-h", "--help", "--tulong"):
+        if tok in ("-t", "-h", "--tulong", "--help"):
             following = argv[i + 1] if i + 1 < len(argv) else None
             if following and not following.startswith("-"):
                 print_option_help(following)

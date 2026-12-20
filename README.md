@@ -1,231 +1,198 @@
-# DirStructGen
+# sangaylikha 
 
 [![CI](https://github.com/LakanHaraya/dirstructgen/actions/workflows/ci.yml/badge.svg)](https://github.com/LakanHaraya/dirstructgen/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/python-3.9%2B-blue)](https://www.python.org/)
-[![License:
-MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**DirStructGen** (`tangkay`) ay isang magaan at zero-runtime-dependency
-na command-line tool na bumubuo ng puno ng estruktura ng isang
-direktoryo at nagsusulat nito bilang Markdown.
+Ang **Sangaylikha** (English alias: `dirstructgen`) ay isang magaan at
+zero-runtime-dependency na command-line tool na bumubuo ng tree structure
+ng isang direktoryo at isinusulat ito bilang Markdown.
 
 Dinisenyo ito para sa mabilis na pagdodokumento ng mga project folder,
-source-code repository, at iba pang directory structure. May suporta ito
-sa English at Filipino interface, custom ignore patterns, at pag-load ng
-mga simpleng pattern mula sa root `.gitignore`.
+source-code repository, at iba pang directory structure. **Filipino-muna**
+ang tool na ito: Filipino ang default na wika at ang mga pangunahing command.
 
 ## Mga tampok
 
--   Bumubuo ng nababasang directory tree sa Markdown.
--   May dalawang command name: `dirstructgen` at `tangkay`.
--   May English at Filipino na interface at mga alias ng CLI flags.
--   Awtomatikong kumukuha ng ignore patterns mula sa root `.gitignore`
-    (maaaring patayin).
--   May built-in default ignore patterns para sa karaniwang development
-    artifacts.
--   Tumatanggap ng karagdagang ignore patterns na may glob matching.
--   Maaaring piliting isama ang output file sa tree.
--   Ipinapakita ang symbolic links bilang `link -> target` nang hindi
-    sinusundan ang mga ito.
--   Lumilikha ng output directory kung hindi pa ito umiiral.
+- Bumubuo ng nababasang directory tree sa Markdown.
+- Filipino ang default na wika; English ay available bilang explicit override.
+- Awtomatikong kumukuha ng ignore patterns mula sa root `.gitignore`
+  (maaaring hindi paganahin).
+- May built-in default ignore patterns para sa karaniwang development
+  artifacts.
+- Tumatanggap ng karagdagang ignore patterns na may glob matching.
+- Maaaring piliting isama ang output file sa tree.
+- Ipinapakita ang symbolic links bilang `link -> target` nang hindi
+  sinusundan ang mga ito.
+- Lumilikha ng output directory kung hindi pa ito umiiral.
 
 ## Mga kinakailangan
 
--   Python **3.9 o mas bago**.
--   `pip` para sa installation.
+- Python **3.9 o mas bago**.
+- `pip` para sa installation.
 
-Walang third-party runtime dependency ang DirStructGen. Ginagamit lamang
+Walang third-party runtime dependency ang sangaylikha. Ginagamit lamang
 nito ang Python standard library sa normal na paggamit.
 
 ## Installation
 
 Kunin muna ang repository:
 
-``` bash
+```bash
 git clone https://github.com/LakanHaraya/dirstructgen.git
 cd dirstructgen
 ```
 
 I-install sa editable mode:
 
-``` bash
+```bash
 python -m pip install -e .
 ```
 
-Pagkatapos, maaari nang gamitin ang alinman sa dalawang command:
+Pagkatapos, maaari nang gamitin ang `sangaylikha` command:
 
-``` bash
-dirstructgen --help
-tangkay --tulong
+```bash
+sangaylikha --tulong
 ```
 
 Ang editable installation ay kapaki-pakinabang habang nagde-develop
 dahil ang mga pagbabago sa source package ay agad na magagamit nang
 hindi muling nag-i-install.
 
-### Opsyonal: development tools
+### Opsiyonal: development tools
 
-Kung magpapatakbo ng tests at lint/format checks:
+Para sa tests at lint/format checks:
 
-``` bash
-python -m pip install pytest ruff
+```bash
+python -m pip install -e ".[dev]"
 ```
+
+Ito ay mag-i-install ng `pytest` at `ruff` kasama ng package.
 
 ## Mabilisang paggamit
 
 Bumuo ng `DIREKTORYO.md` mula sa kasalukuyang directory:
 
-``` bash
-dirstructgen
+```bash
+sangaylikha
 ```
 
 I-scan ang isang partikular na directory:
 
-``` bash
-dirstructgen --path ./src
+```bash
+sangaylikha -l ./src
 ```
 
 Itakda ang output file at pamagat:
 
-``` bash
-dirstructgen --path ./src --output docs/PROJECT_TREE.md --title "Project Structure"
-```
-
-Gamitin ang Filipino aliases:
-
-``` bash
-tangkay --landas ./src --labas docs/ESTRUKTURA.md --pamagat "Estruktura ng Proyekto"
-```
-
-Ipakita ang Filipino help:
-
-``` bash
-dirstructgen --lang fil --help
+```bash
+sangaylikha -l ./src -b docs/PROYEKTO_TREE.md -p "Estruktura ng Proyekto"
 ```
 
 Ipakita ang mabilisang tulong:
 
-``` bash
-dirstructgen ?
+```bash
+sangaylikha ?
+```
+
+Ipakita ang detalyadong tulong:
+
+```bash
+sangaylikha --tulong
+```
+
+Ipakita ang tulong para sa isang partikular na option:
+
+```bash
+sangaylikha --tulong landas
+sangaylikha -t pamagat
 ```
 
 ## Mga command-line option
 
-  -------------------------------------------------------------------------------
-  Short option      English option       Filipino alias        Paglalarawan
-  ----------------- -------------------- --------------------- ------------------
-  `-p`              `--path`             `--landas`            Directory na
-                                                               i-scan. Default:
-                                                               kasalukuyang
-                                                               directory (`.`).
-
-  `-o`              `--output`           `--labas`             Markdown output
-                                                               file. Default:
-                                                               `DIREKTORYO.md`.
-
-  `-i`              `--ignore`           `--balewala`          Karagdagang
-                                                               pangalan o pattern
-                                                               na hindi isasama.
-
-  `-t`              `--title`            `--pamagat`           Pamagat sa
-                                                               Markdown. Default
-                                                               ay nakabatay sa
-                                                               napiling wika.
-
-  ---               `--no-gitignore`     `--huwag-gitignore`   Huwag basahin ang
-                                                               root `.gitignore`.
-
-  ---               `--include-output`   `--isama-output`      Isama ang output
-                                                               file sa tree.
-
-  ---               `--lang`             `--wika`              Itakda ang
-                                                               interface
-                                                               language: `auto`,
-                                                               `en`, o `fil`.
-
-  ---               `--verbose`          ---                   Ipakita ang
-                                                               context help bago
-                                                               bumuo ng tree.
-
-  `-v`              `--version`          `--bersyon`           Ipakita ang
-                                                               bersyon.
-
-  `-h`              `--help`             `--tulong`            Ipakita ang help.
-  -------------------------------------------------------------------------------
+| Maikling flag | Filipino option | English alias | Paglalarawan |
+|---|---|---|---|
+| `-l` | `--landas` | `--path` | Target na direktoryo. Default: `.` |
+| `-b` | `--labas` | `--output` | Output markdown file. Default: `DIREKTORYO.md` |
+| `-w` | `--balewala` | `--ignore` | Karagdagang pangalan o pattern na hindi isasama |
+| `-p` | `--pamagat` | `--title` | Pamagat sa Markdown |
+| `-t`, `-h` | `--tulong` | `--help` | Ipakita ang help |
+| `-v` | `--bersyon` | `--version` | Ipakita ang bersiyon |
+| `-k` | `--wika` | `--lang` | Wika ng interface: `auto`, `en`, `fil` |
+| — | `--huwag-gitignore` | `--no-gitignore` | Huwag basahin ang root `.gitignore` |
+| — | `--isama-output` | `--include-output` | Isama ang output file sa tree |
+| — | `--verbose` | — | Ipakita ang context help bago bumuo ng tree |
 
 ### Mga halimbawa ng ignore patterns
 
-Huwag isama ang ilang pangalan o file patterns:
+Hindi isasama ang ilang pangalan o file patterns:
 
-``` bash
-dirstructgen --ignore build dist "*.log" "*.tmp"
+```bash
+sangaylikha -w build dist "*.log" "*.tmp"
 ```
 
-Maaari ring gamitin ang Filipino alias:
-
-``` bash
-tangkay --balewala build dist "*.log"
-```
-
-I-quote ang glob patterns upang ang DirStructGen ang tumugma sa mga
+I-quote ang glob patterns upang ang Sangaylikha ang tumugma sa mga
 pangalan, sa halip na ang shell ang mag-expand sa mga ito.
 
-## Wika / Language
+## Wika
 
-May dalawang interface language:
+**Filipino** ang default na wika. Walang kailangang i-configure.
 
-``` bash
-dirstructgen --lang en
-dirstructgen --lang fil
+### Pagpapalit ng wika
+
+Para sa isang invocation lang:
+
+```bash
+sangaylikha -k en --tulong
 ```
 
-Maaari ring gamitin ang Filipino alias:
+Para sa isang session:
 
-``` bash
-tangkay --wika fil
+**PowerShell:**
+```powershell
+$env:LNDH_LANG = "en"
+sangaylikha --tulong
 ```
 
-Sa `auto` mode, sinusuri ang mga sumusunod na environment variable ayon
-sa pagkakasunod:
-
-1.  `LNDH_LANG`
-2.  `LANGUAGE`
-3.  `LC_ALL`
-4.  `LC_MESSAGES`
-5.  `LANG`
-6.  English (`en`) bilang fallback
-
-Halimbawa sa PowerShell:
-
-``` powershell
-$env:LNDH_LANG = "fil"
-dirstructgen
+**Linux o macOS:**
+```bash
+LNDH_LANG=en sangaylikha --tulong
 ```
 
-Halimbawa sa Linux o macOS shell:
+### Detection priority
 
-``` bash
-LNDH_LANG=fil dirstructgen
-```
+Ang wika ay pinipili ayon sa sumusunod na priority:
 
-Sinusuportahan din ang mga language alias na `tl`, `tl_PH`, at `fil_PH`
-para sa Filipino, at `en_US` at `en_GB` para sa English.
+1. `-k` / `--wika` / `--lang` flag (per-invocation)
+2. `LNDH_LANG` environment variable (per-session)
+3. Default: **Filipino**
+
+**Tandaan:** Hindi ginagamit ang system-level locale vars (`LANG`,
+`LC_ALL`, `LC_MESSAGES`, `LANGUAGE`). Ito ay Filipino-first na tool
+para sa personal na paggamit — ang `LNDH_LANG` lamang ang explicit na
+override. Kung may `LANG=en_US.UTF-8` sa system mo, Filipino pa rin
+ang default ng sangaylikha.
+
+### Mga language alias
+
+Sinusuportahan din ang mga alias:
+
+- Para sa Filipino: `fil`, `tl`, `tl_PH`, `fil_PH`
+- Para sa English: `en`, `en_US`, `en_GB`
 
 ## Paano gumagana ang ignore rules
 
-Pinagsasama ng DirStructGen ang mga sumusunod na source ng ignore
-patterns:
+Pinagsasama ng sangaylikha ang mga sumusunod na source ng ignore patterns:
 
-1.  **Built-in defaults** --- karaniwang version-control, Python,
-    Node.js, IDE, OS, at build artifacts.
-2.  **Root `.gitignore`** --- binabasa bilang simpleng listahan ng
-    patterns, maliban kung ginamit ang `--no-gitignore`.
-3.  **Custom patterns** --- mga value na ipinasa sa `--ignore` o
-    `--balewala`.
+1. **Built-in defaults** — karaniwang version-control, Python, Node.js,
+   IDE, OS, at build artifacts.
+2. **Root `.gitignore`** — binabasa bilang simpleng listahan ng patterns,
+   maliban kung ginamit ang `--huwag-gitignore`.
+3. **Custom patterns** — mga value na ipinasa sa `-w` / `--balewala`.
 
 Kabilang sa built-in defaults ang:
 
-``` text
+```text
 .git
 .svn
 .hg
@@ -246,31 +213,30 @@ build
 dist
 ```
 
-**Tandaan:** Ang `--no-gitignore` ay hindi nag-aalis sa built-in
+**Tandaan:** Ang `--huwag-gitignore` ay hindi nag-aalis sa built-in
 defaults o sa custom patterns. Pinipigilan lamang nito ang pag-load ng
 `.gitignore`.
 
 ### Limitasyon ng `.gitignore` support
 
-Sa kasalukuyang bersyon, simpleng pattern reader ito at hindi ganap na
+Sa kasalukuyang bersiyon, simpleng pattern reader ito at hindi ganap na
 implementasyon ng Git ignore specification:
 
--   Root `.gitignore` lamang ang binabasa; hindi pa sinusuportahan ang
-    nested `.gitignore`.
--   Hindi pa ganap na sinusuportahan ang Git-specific wildcard semantics
-    gaya ng `**/`.
--   Hindi pa sinusuportahan ang negation rules gaya ng `!important.log`.
--   Ginagamit ang `fnmatch` matching sa pangalan ng bawat directory
-    entry.
+- Root `.gitignore` lamang ang binabasa; hindi pa sinusuportahan ang
+  nested `.gitignore`.
+- Hindi pa ganap na sinusuportahan ang Git-specific wildcard semantics
+  gaya ng `**/`.
+- Hindi pa sinusuportahan ang negation rules gaya ng `!important.log`.
+- Ginagamit ang `fnmatch` matching sa pangalan ng bawat directory entry.
 
-Tingnan ang `CHANGELOG.md` para sa mga planadong pagpapahusay.
+Tingnan ang `CHANGELOG.md` para sa mga pinaplanong pagpapahusay.
 
 ## Symbolic links
 
-Ipinapakita ng DirStructGen ang nested symbolic links bilang link entry
+Ipinapakita ng sangaylikha ang nested symbolic links bilang link entry
 na may target marker:
 
-``` text
+```text
 project/
 ├── src
 │   └── main.py
@@ -289,8 +255,8 @@ ito mismo ay symlink.
 Markdown file ang output. Naglalaman ito ng pamagat at fenced `text`
 block na may directory tree, halimbawa:
 
-```` markdown
-# Project Structure
+````markdown
+# Estruktura ng Direktoryo
 
 ```text
 project/
@@ -303,7 +269,7 @@ project/
 
 Kung ang output path ay nasa directory na hindi pa umiiral, awtomatikong
 lilikhain ang parent directory. Bilang default, hindi isinasama sa tree
-ang output file batay sa basename nito. Gamitin ang `--include-output`
+ang output file batay sa basename nito. Gamitin ang `--isama-output`
 kung nais itong isama.
 
 ## Development
@@ -311,21 +277,17 @@ kung nais itong isama.
 Gumawa ng virtual environment:
 
 ### Windows (PowerShell)
-
 ``` powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-python -m pip install -e .
-python -m pip install pytest ruff
+python -m pip install -e ".[dev]"
 ```
 
 ### Linux / macOS
-
-``` bash
+```
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e .
-python -m pip install pytest ruff
+python -m pip install -e ".[dev]"
 ```
 
 ### Tests at code checks
@@ -337,28 +299,28 @@ python -m pytest -v
 ```
 
 Patakbuhin ang Ruff lint check:
-
-``` bash
+```
 ruff check .
 ```
 
 Suriin ang formatting:
-
-``` bash
+```
 ruff format --check .
 ```
 
 ### Continuous Integration
 
 Ang GitHub Actions workflow ay nagpapatakbo ng lint, format check, at
-tests sa sumusunod na matrix:
+tests sa sumusunod na matrix (6 na jobs):
 
-  Operating system   Python
-  ------------------ --------
-  Ubuntu 24.04       3.9
-  Ubuntu latest      3.11
-  Ubuntu latest      3.12
-  Windows latest     3.11
+| Operating system	| Python |
+| --- | --- | 
+| Ubuntu 24.04	| 3.9 |
+| Ubuntu latest	| 3.11 | 
+| Ubuntu latest	| 3.12 | 
+| Ubuntu latest	| 3.15 | 
+| Windows latest | 3.11 | 
+| macOS latest	| 3.11 | 
 
 Ang CI status ay makikita sa badge sa itaas ng dokumentong ito.
 
@@ -385,6 +347,7 @@ dirstructgen/
 │   ├── ignore.py
 │   └── version.py
 ├── tests/
+│   ├── test_cli.py
 │   ├── test_core.py
 │   └── test_symlink.py
 ├── .gitignore
@@ -398,21 +361,44 @@ dirstructgen/
 
 Mga ideyang nakatala para sa mga susunod na bersyon:
 
--   Nested `.gitignore` support.
--   Mas malawak na wildcard at negation pattern support.
--   `--max-depth` option.
--   JSON at plain-text output formats.
--   `--dirs-only` at `--files-only` options.
+- Nested ``.gitignore`` support.
+- Mas malawak na wildcard at negation pattern support.
+- ``--max-depth`` option.
+- JSON at plain-text output formats.
+- ``--dirs-only`` at ``--files-only`` options.
 
 Ang mga ito ay planado lamang at hindi bahagi ng kasalukuyang
 functionality.
 
-## Changelog
+## English Compatibility
 
+Para sa English users at scripts, ang mga English aliases ay gumagana
+pa rin:
+
+- ``dirstructgen`` (command alias)
+- ``--path`` (para sa ``--landas``)
+- ``--output`` (para sa ``--labas``)
+- ``--ignore`` (para sa ``--balewala``)
+- ``--title`` (para sa ``--pamagat``)
+- ``--help`` (para sa ``--tulong``)
+- ``--version`` (para sa ``--bersyon``)
+- ``--lang`` (para sa ``--wika``)
+- ``--no-gitignore`` (para sa ``--huwag-gitignore``)
+- ``--include-output`` (para sa ``--isama-output``)
+
+Ang English short flags (``-o``, ``-i``) ay hindi sinusuportahan sa
+Filipino-first release. Gamitin ang long form o ang bagong Filipino
+short flags (``-b``, ``-w``).
+
+Para sa English interface:
+``` bash
+sangaylikha -k en --tulong
+```
+
+## Changelog
 Tingnan ang [CHANGELOG.md](CHANGELOG.md) para sa tala ng mga pagbabago
-sa bawat bersyon.
+sa bawat bersiyon.
 
 ## Lisensiya
-
-Ipinamamahagi ang DirStructGen sa ilalim ng **MIT License**. Tingnan ang
+Ipinamamahagi ang sangaylikha sa ilalim ng **MIT License**. Tingnan ang
 [LICENSE](LICENSE) para sa buong teksto ng lisensiya.

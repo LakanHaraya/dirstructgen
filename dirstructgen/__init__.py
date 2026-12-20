@@ -1,4 +1,7 @@
-"""dirstructgen - Matalinong tagalatag ng estruktura ng direktoryo."""
+"""
+dirstructgen/__init__.py
+dirstructgen - Matalinong tagalatag ng estruktura ng direktoryo.
+"""
 
 from dirstructgen.version import __version__
 

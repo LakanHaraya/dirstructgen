@@ -1,4 +1,7 @@
-"""Core tree generation and markdown output."""
+"""
+dirstructgen/core.py
+Core tree generation and markdown output.
+"""
 
 from __future__ import annotations
 
