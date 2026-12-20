@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [Pangunahin]
+    branches: [Pangunahin, pauswagan]
   pull_request:
     branches: [Pangunahin]
 
