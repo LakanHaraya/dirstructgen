@@ -1,4 +1,7 @@
-"""Allow running via `python -m dirstructgen`."""
+"""
+dirstructgen/__main__.py
+Allow running via `python -m dirstructgen`.
+"""
 
 import sys
 

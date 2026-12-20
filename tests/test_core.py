@@ -1,4 +1,7 @@
-"""Smoke tests para sa dirstructgen."""
+"""
+tests/test_core.py
+Smoke tests para sa dirstructgen.
+"""
 
 from dirstructgen.core import generate_tree, save_markdown
 from dirstructgen.ignore import DEFAULT_IGNORE, should_ignore

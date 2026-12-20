@@ -1,4 +1,7 @@
-"""English strings for dirstructgen."""
+"""
+dirstructgen/locales/en.py
+English strings for dirstructgen.
+"""
 
 STRINGS = {
     "app.tagline": "Smart directory structure layout in Markdown",

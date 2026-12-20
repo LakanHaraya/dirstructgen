@@ -1,4 +1,7 @@
-"""Help display functions."""
+"""
+dirstructgen/help.py
+Help display functions.
+"""
 
 from __future__ import annotations
 

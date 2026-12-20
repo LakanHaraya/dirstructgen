@@ -1,4 +1,7 @@
-"""Tests para sa symlink handling — iwas infinite loop."""
+"""
+tests/test_symlink.py
+Tests para sa symlink handling — iwas infinite loop.
+"""
 
 import pytest
 

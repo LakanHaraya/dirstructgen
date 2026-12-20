@@ -1,4 +1,7 @@
-"""Command-line interface for dirstructgen."""
+"""
+dirstructgen/cli.py
+Command-line interface for dirstructgen.
+"""
 
 from __future__ import annotations
 

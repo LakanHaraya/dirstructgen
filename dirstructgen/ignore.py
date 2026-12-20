@@ -1,4 +1,7 @@
-"""Ignore rule handling for dirstructgen."""
+"""
+dirstructgen/ignore.py
+Ignore rule handling for dirstructgen.
+"""
 
 from __future__ import annotations
 

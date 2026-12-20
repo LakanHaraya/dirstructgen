@@ -1,4 +1,7 @@
-"""Filipino strings for dirstructgen."""
+"""
+dirstructgen/locales/fil.py
+Filipino strings for dirstructgen.
+"""
 
 STRINGS = {
     "app.tagline": "Matalinong tagalatag ng estruktura ng direktoryo sa Markdown",
