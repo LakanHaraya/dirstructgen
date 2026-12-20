@@ -1,6 +1,6 @@
 [project]
 name = "dirstructgen"
-version = "0.2.1"
+version = "0.3.0"
 description = "Matalinong tagalatag ng estruktura ng direktoryo sa Markdown"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -8,9 +8,15 @@ authors = [{name = "Lakan Haraya Dima"}]
 license = {text = "MIT"}
 keywords = ["directory", "tree", "markdown", "documentation", "filipino", "i18n"]
 
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.5",
+]
+
 [project.scripts]
+sangaylikha = "dirstructgen.cli:main"
 dirstructgen = "dirstructgen.cli:main"
-tangkay = "dirstructgen.cli:main"
 
 [build-system]
 requires = ["hatchling"]
