@@ -5,7 +5,7 @@ Tests para sa symlink handling — iwas infinite loop.
 
 import pytest
 
-from dirstructgen.core import generate_tree
+from sangaylikha.core import generate_tree
 
 
 def _try_symlink(target, link, target_is_directory=False):

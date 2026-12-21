@@ -1,6 +1,6 @@
 """
-dirstructgen/ignore.py
-Ignore rule handling for dirstructgen.
+sangaylikha/ignore.py
+Ignore rule handling for sangaylikha.
 """
 
 from __future__ import annotations

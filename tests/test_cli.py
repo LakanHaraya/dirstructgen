@@ -5,7 +5,7 @@ Tests para sa CLI behavior — Filipino-first flags.
 
 import pytest
 
-from dirstructgen.cli import _build_parser, _handle_help
+from sangaylikha.cli import _build_parser, _handle_help
 
 # ---------- Bagong Filipino short flags ----------
 
@@ -35,7 +35,7 @@ def test_short_wika():
     assert args.lang == "en"
 
 
-def test_short_bersyon():
+def test_short_bersiyon():
     args = _build_parser().parse_args(["-v"])
     assert args.version is True
 
@@ -103,8 +103,8 @@ def test_handle_help_no_help_flag():
 
 def test_configure_language_default_fil(monkeypatch):
     """Walang flag, walang LNDH_LANG → Filipino (Filipino-first default)."""
-    from dirstructgen import i18n, locales  # noqa: F401
-    from dirstructgen.cli import _configure_language
+    from sangaylikha import i18n, locales  # noqa: F401
+    from sangaylikha.cli import _configure_language
 
     monkeypatch.delenv("LNDH_LANG", raising=False)
     _configure_language([])
@@ -113,8 +113,8 @@ def test_configure_language_default_fil(monkeypatch):
 
 def test_configure_language_default_fil_even_with_system_lang(monkeypatch):
     """LANG=en_US ay hindi makakaapekto — Filipino pa rin default."""
-    from dirstructgen import i18n, locales  # noqa: F401
-    from dirstructgen.cli import _configure_language
+    from sangaylikha import i18n, locales  # noqa: F401
+    from sangaylikha.cli import _configure_language
 
     monkeypatch.delenv("LNDH_LANG", raising=False)
     monkeypatch.setenv("LANG", "en_US.UTF-8")
@@ -125,8 +125,8 @@ def test_configure_language_default_fil_even_with_system_lang(monkeypatch):
 
 def test_configure_language_explicit_en(monkeypatch):
     """-k en → English, kahit Filipino-first."""
-    from dirstructgen import i18n, locales  # noqa: F401
-    from dirstructgen.cli import _configure_language
+    from sangaylikha import i18n, locales  # noqa: F401
+    from sangaylikha.cli import _configure_language
 
     for var in ("LNDH_LANG", "LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"):
         monkeypatch.delenv(var, raising=False)
@@ -137,8 +137,8 @@ def test_configure_language_explicit_en(monkeypatch):
 
 def test_configure_language_invalid_falls_back_to_fil(monkeypatch):
     """Invalid language code → fallback sa Filipino (Filipino-first)."""
-    from dirstructgen import i18n, locales  # noqa: F401
-    from dirstructgen.cli import _configure_language
+    from sangaylikha import i18n, locales  # noqa: F401
+    from sangaylikha.cli import _configure_language
 
     for var in ("LNDH_LANG", "LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"):
         monkeypatch.delenv(var, raising=False)
