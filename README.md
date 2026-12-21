@@ -1,10 +1,13 @@
-# sangaylikha 
+# sangaylikha
 
 [![CI](https://github.com/LakanHaraya/dirstructgen/actions/workflows/ci.yml/badge.svg)](https://github.com/LakanHaraya/dirstructgen/actions/workflows/ci.yml)
-[![Python](https://img.shields.io/badge/python-3.9%2B-blue)](https://www.python.org/)
+[![Version](https://img.shields.io/github/v/tag/LakanHaraya/dirstructgen)](https://github.com/LakanHaraya/dirstructgen/tags)
+[![Python](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org/)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-blue)](https://github.com/LakanHaraya/dirstructgen)
+[![Dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen)](https://github.com/LakanHaraya/dirstructgen)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Ang **sangaylikha** (package name: ``dirstructgen``) ay isang zero-runtime-dependency Python CLI na nag-i-scan ng directory at gumagawa ng Markdown tree structure.
+Ang **sangaylikha** ay isang zero-runtime-dependency Python CLI na sumusuri ng directory at gumagawa ng Markdown tree structure.
 Dinisenyo ito para sa mabilis na pagdodokumento ng mga project folder,
 source-code repository, at iba pang directory structure. **Filipino-muna**
 ang tool na ito: Filipino ang default na wika at ang mga pangunahing command.
@@ -25,7 +28,7 @@ ang tool na ito: Filipino ang default na wika at ang mga pangunahing command.
 
 ## Mga kinakailangan
 
-- Python **3.9 o mas bago**.
+- Python **3.11 o mas bago**.
 - `pip` para sa installation.
 
 Walang third-party runtime dependency ang sangaylikha. Ginagamit lamang
@@ -312,7 +315,7 @@ tests sa sumusunod na matrix (6 na jobs):
 
 | Operating system	| Python |
 | --- | --- | 
-| Ubuntu 24.04	| 3.9 |
+| Ubuntu 24.04	| 3.11 |
 | Ubuntu latest	| 3.11 | 
 | Ubuntu latest	| 3.12 | 
 | Ubuntu latest	| 3.15 | 
@@ -399,3 +402,8 @@ sa bawat bersiyon.
 ## Lisensiya
 Ipinamamahagi ang sangaylikha sa ilalim ng **MIT License**. Tingnan ang
 [LICENSE](LICENSE) para sa buong teksto ng lisensiya.
+
+---
+---
+
+###### Nilikha mula sa ❤️
