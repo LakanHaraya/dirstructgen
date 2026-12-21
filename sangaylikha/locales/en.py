@@ -1,6 +1,6 @@
 """
-dirstructgen/locales/en.py
-English strings for dirstructgen.
+sangaylikha/locales/en.py
+English strings for sangaylikha.
 """
 
 STRINGS = {

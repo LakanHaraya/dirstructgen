@@ -1,12 +1,12 @@
 """
-dirstructgen/help.py
+sangaylikha/help.py
 Help display functions.
 """
 
 from __future__ import annotations
 
-from dirstructgen.i18n import _
-from dirstructgen.version import __version__
+from sangaylikha.i18n import _
+from sangaylikha.version import __version__
 
 
 def _header(title: str) -> None:
@@ -39,7 +39,7 @@ def print_quick_help() -> None:
     print(_("help.quick.more_header"))
     print("    sangaylikha --tulong")
     print("    sangaylikha --tulong landas")
-    print("    sangaylikha --bersyon")
+    print("    sangaylikha --bersiyon")
     print()
 
 
@@ -56,7 +56,7 @@ def print_full_help() -> None:
     _flag_line("--isama-output", _("opt.include_output"))
     _flag_line("-k, --wika", _("opt.lang"))
     _flag_line("--verbose", _("opt.verbose"))
-    _flag_line("-v, --bersyon", _("opt.version"))
+    _flag_line("-v, --bersiyon", _("opt.version"))
     _flag_line("-t, --tulong", _("opt.help"))
     print()
     print(_("help.full.examples_header"))
@@ -106,8 +106,8 @@ _OPTION_HELP: dict[str, tuple[str, str]] = {
     "title": ("-p, --pamagat", "opt.title"),
     "wika": ("-k, --wika", "opt.lang"),
     "lang": ("-k, --wika", "opt.lang"),
-    "bersyon": ("-v, --bersyon", "opt.version"),
-    "version": ("-v, --bersyon", "opt.version"),
+    "bersiyon": ("-v, --bersiyon", "opt.version"),
+    "version": ("-v, --bersiyon", "opt.version"),
     "tulong": ("-t, --tulong", "opt.help"),
     "help": ("-t, --tulong", "opt.help"),
 }

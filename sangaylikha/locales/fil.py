@@ -1,6 +1,6 @@
 """
-dirstructgen/locales/fil.py
-Filipino strings for dirstructgen.
+sangaylikha/locales/fil.py
+Filipino strings for sangaylikha.
 """
 
 STRINGS = {

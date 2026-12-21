@@ -1,6 +1,6 @@
 """
-dirstructgen/cli.py
-Command-line interface for dirstructgen.
+sangaylikha/cli.py
+Command-line interface for sangaylikha.
 """
 
 from __future__ import annotations
@@ -9,16 +9,16 @@ import argparse
 import os
 import sys
 
-from dirstructgen import i18n
-from dirstructgen.core import generate_tree, save_markdown
-from dirstructgen.help import (
+from sangaylikha import i18n
+from sangaylikha.core import generate_tree, save_markdown
+from sangaylikha.help import (
     print_context_help,
     print_full_help,
     print_option_help,
     print_quick_help,
     print_version,
 )
-from dirstructgen.ignore import DEFAULT_IGNORE, load_gitignore
+from sangaylikha.ignore import DEFAULT_IGNORE, load_gitignore
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -89,7 +89,7 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "-v",
-        "--bersyon",
+        "--bersiyon",
         "--version",
         dest="version",
         action="store_true",
@@ -133,7 +133,7 @@ def main(argv: list[str] | None = None) -> int:
     argv = argv if argv is not None else sys.argv[1:]
 
     # Register locales (side effect)
-    from dirstructgen import locales  # noqa: F401
+    from sangaylikha import locales  # noqa: F401
 
     _configure_language(argv)
 

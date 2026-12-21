@@ -4,10 +4,7 @@
 [![Python](https://img.shields.io/badge/python-3.9%2B-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Ang **Sangaylikha** (English alias: `dirstructgen`) ay isang magaan at
-zero-runtime-dependency na command-line tool na bumubuo ng tree structure
-ng isang direktoryo at isinusulat ito bilang Markdown.
-
+Ang **sangaylikha** (package name: ``dirstructgen``) ay isang zero-runtime-dependency Python CLI na nag-i-scan ng directory at gumagawa ng Markdown tree structure.
 Dinisenyo ito para sa mabilis na pagdodokumento ng mga project folder,
 source-code repository, at iba pang directory structure. **Filipino-muna**
 ang tool na ito: Filipino ang default na wika at ang mga pangunahing command.

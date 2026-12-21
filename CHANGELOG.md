@@ -9,13 +9,46 @@ at ang proyektong ito ay sumusunod sa [Semantic Versioning](https://semver.org/)
 
 ## [Hindi pa nailalabas]
 
-### Planado
+### Pinaplano
 - Suporta sa nested `.gitignore` (subdirectory level)
 - Wildcard patterns sa `.gitignore` (`**/node_modules`)
 - Negation patterns (`!important.log`)
 - `--max-depth` na flag
 - JSON at TXT output format
 - `--dirs-only` at `--files-only` na flag
+
+---
+
+## [0.4.0] — 2026-12-22
+
+### ⚠️ Bumabasag na Pagbabago
+
+- **Package rename:** `dirstructgen` → `sangaylikha`. Ang `from dirstructgen import X` ay hindi na gumagana. Gamitin ang `from sangaylikha import X`.
+- **`--bersyon` → `--bersiyon`:** Filipino spelling fix. Ang `--bersyon` ay hindi na gumagana.
+- **`requires-python: >=3.11`:** Tinanggal ang Python 3.9 at 3.10 dahil EOL na.
+
+### Nabago
+
+- Package name: `dirstructgen` → `sangaylikha`
+- `[project.scripts]`: `sangaylikha` at `dirstructgen` → parehong `sangaylikha.cli:main`
+- `requires-python`: `>=3.9` → `>=3.11`
+- Ruff `target-version`: `py39` → `py311`
+- CI matrix: 7 jobs (Ubuntu 3.11–3.15, Windows 3.12, macOS 3.12)
+
+### Inayos
+
+- `--bersyon` → `--bersiyon` (Filipino spelling)
+
+### Tinanggal
+
+- Cisco IOS-style help sa roadmap (ipinagpaliban)
+- Python 3.9 at 3.10 sa CI (EOL na)
+
+### Migration mula v0.3.0
+
+- `from dirstructgen import X` → `from sangaylikha import X`
+- `sangaylikha --bersyon` → `sangaylikha --bersiyon`
+- Python 3.9 o 3.10: i-upgrade sa 3.11+
 
 ---
 

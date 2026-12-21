@@ -1,6 +1,6 @@
 """
-dirstructgen/i18n.py
-Simple dict-based i18n for dirstructgen — zero dependencies.
+sangaylikha/i18n.py
+Simple dict-based i18n for sangaylikha — zero dependencies.
 """
 
 from __future__ import annotations

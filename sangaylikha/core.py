@@ -1,5 +1,5 @@
 """
-dirstructgen/core.py
+sangaylikha/core.py
 Core tree generation and markdown output.
 """
 
@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import os
 
-from dirstructgen.ignore import should_ignore
+from sangaylikha.ignore import should_ignore
 
 
 def generate_tree(
