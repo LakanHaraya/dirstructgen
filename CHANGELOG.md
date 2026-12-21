@@ -40,8 +40,6 @@ at ang proyektong ito ay sumusunod sa [Semantic Versioning](https://semver.org/)
 - `--bersyon` → `--bersiyon` (Filipino spelling)
 
 ### Tinanggal
-
-- Cisco IOS-style help sa roadmap (ipinagpaliban)
 - Python 3.9 at 3.10 sa CI (EOL na)
 
 ### Migration mula v0.3.0

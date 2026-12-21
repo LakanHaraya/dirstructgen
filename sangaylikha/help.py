@@ -90,7 +90,7 @@ def print_version() -> None:
     print("=" * 33)
     print()
     print(f"{_('version.label')} :  {__version__}")
-    print(f"{_('version.python')} :  3.9+")
+    print(f"{_('version.python')} :  3.11+")
     print(f"{_('version.license')} :  MIT")
     print()
 
