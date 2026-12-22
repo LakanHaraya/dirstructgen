@@ -19,6 +19,56 @@ at ang proyektong ito ay sumusunod sa [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [0.5.0] — 2026-12-23
+
+### ⚠️ Bumabasag na Pagbabago
+
+- **Flag renames (Filipino forms):**
+  - `-b, --labas` → `-r, --resulta`
+  - `--isama-output` → `--isama-resulta`
+  - Ang mga lumang Filipino forms ay tinanggal — gamitin ang bago
+- **GitHub repo rename:** `LakanHaraya/dirstructgen` → `LakanHaraya/sangaylikha`
+  * Ang mga lumang URL (clone, web, API) ay isina-auto-redirect sa bagong URL
+  * Pinapayuhan: `git remote set-url origin https://github.com/LakanHaraya/sangaylikha.git`
+
+### Nabago
+
+- Flag `-b, --labas` → `-r, --resulta`
+- Flag `--isama-output` → `--isama-resulta`
+- Flag `--verbose` → `--masalita` (Filipino form); `--verbose` ay nananatiling English alias
+- Badge URLs: updated sa bagong repo name
+- README internal links: updated sa bagong repo name
+- Clone URL: `dirstructgen.git` → `sangaylikha.git`
+- `pyproject.toml`: nadagdag ang `[project.urls]` section
+- Help output: may `SINTAKSIS:` section na (GNU-style: `[MGA OPSIYON]...`, `{? | ...}`)
+- Help output: may value placeholders sa flags (`<DIR>`, `<FILE>`, `<PAT>...`, `<TEXT>`, `<auto|fil|en>`, `[PAKSA]`)
+
+### Inayos
+
+- README CI matrix: "6 na jobs" → "7 na jobs"
+- README Project structure: `dirstructgen/` → `sangaylikha/`
+
+### Nadagdag
+
+- Bagong `## Sintaksis` section sa README
+- Bagong `help.syntax.*`, `syntax.*` locale strings
+- Bagong tests: `test_short_resulta`, `test_isama_resulta`, `test_masalita`, `test_old_labas_removed`, `test_old_isama_output_removed`
+
+### Tinanggal
+
+- `## English Compatibility` section sa README
+  (English aliases ay gumagana pa rin sa code, pero undocumented na)
+
+### Migration mula v0.4.0
+
+- `sangaylikha -b out.md` → `sangaylikha -r out.md`
+- `sangaylikha --labas out.md` → `sangaylikha --resulta out.md`
+- `sangaylikha --isama-output` → `sangaylikha --isama-resulta`
+- `sangaylikha --verbose` → `sangaylikha --masalita` (o gamitin ang `--verbose` — English alias, gumagana pa)
+- `git remote set-url origin https://github.com/LakanHaraya/sangaylikha.git`
+
+---
+
 ## [0.4.0] — 2026-12-22
 
 ### ⚠️ Bumabasag na Pagbabago

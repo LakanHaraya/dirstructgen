@@ -35,8 +35,8 @@ def _build_parser() -> argparse.ArgumentParser:
         help=i18n._("opt.path"),
     )
     parser.add_argument(
-        "-b",
-        "--labas",
+        "-r",
+        "--resulta",
         "--output",
         dest="output",
         default="DIREKTORYO.md",
@@ -67,7 +67,7 @@ def _build_parser() -> argparse.ArgumentParser:
         help=i18n._("opt.no_gitignore"),
     )
     parser.add_argument(
-        "--isama-output",
+        "--isama-resulta",
         "--include-output",
         dest="include_output",
         action="store_true",
@@ -82,6 +82,7 @@ def _build_parser() -> argparse.ArgumentParser:
         help=i18n._("opt.lang"),
     )
     parser.add_argument(
+        "--masalita",
         "--verbose",
         dest="verbose",
         action="store_true",
