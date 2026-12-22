@@ -45,4 +45,15 @@ STRINGS = {
     "version.label": "Bersiyon",
     "version.python": "Python",
     "version.license": "Lisensya",
+    # Syntax section (bagong v0.5.0)
+    "help.syntax.header": "SINTAKSIS:",
+    "help.syntax.notation": (
+        "Notasyon: "
+        "   [...] = opsiyonal, "
+        "   <...> = kailangan, "
+        "   | = alternatibo, "
+        "   ... = maaaring ulitin"
+    ),
+    "syntax.options": "MGA OPSIYON",
+    "syntax.topic": "PAKSA",
 }

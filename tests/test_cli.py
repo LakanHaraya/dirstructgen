@@ -15,8 +15,8 @@ def test_short_landas():
     assert args.path == "src/"
 
 
-def test_short_labas():
-    args = _build_parser().parse_args(["-b", "out.md"])
+def test_short_resulta():
+    args = _build_parser().parse_args(["-r", "out.md"])
     assert args.output == "out.md"
 
 
@@ -145,3 +145,38 @@ def test_configure_language_invalid_falls_back_to_fil(monkeypatch):
 
     _configure_language(["-k", "xyz"])
     assert i18n.get_language() == "fil"
+
+
+# ---------- idinagdag sa v0.5.0 ----------
+
+
+def test_isama_resulta():
+    """Ang --isama-resulta ay para sa include_output."""
+    args = _build_parser().parse_args(["--isama-resulta"])
+    assert args.include_output is True
+
+
+def test_masalita():
+    """Ang --masalita ay para sa verbose."""
+    args = _build_parser().parse_args(["--masalita"])
+    assert args.verbose is True
+
+
+def test_old_labas_removed():
+    """Ang --labas at -b ay tinanggal na sa v0.5.0."""
+    with pytest.raises(SystemExit):
+        _build_parser().parse_args(["--labas", "out.md"])
+    with pytest.raises(SystemExit):
+        _build_parser().parse_args(["-b", "out.md"])
+
+
+def test_old_isama_output_removed():
+    """Ang --isama-output ay tinanggal na sa v0.5.0."""
+    with pytest.raises(SystemExit):
+        _build_parser().parse_args(["--isama-output"])
+
+
+def test_english_alias_verbose_still_works():
+    """Ang --verbose (English alias) ay gumagana pa rin."""
+    args = _build_parser().parse_args(["--verbose"])
+    assert args.verbose is True

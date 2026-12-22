@@ -45,4 +45,15 @@ STRINGS = {
     "version.label": "VERSION",
     "version.python": "Python",
     "version.license": "License",
+    # Syntax section (bagong v0.5.0)
+    "help.syntax.header": "SYNTAX:",
+    "help.syntax.notation": (
+        "Notation:"
+        "   [...] = optional, "
+        "   <...> = required, "
+        "   | = alternative, "
+        "   ... = repeatable"
+    ),
+    "syntax.options": "OPTIONS",
+    "syntax.topic": "TOPIC",
 }
