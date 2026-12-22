@@ -1,10 +1,10 @@
 # sangaylikha
 
-[![CI](https://github.com/LakanHaraya/dirstructgen/actions/workflows/ci.yml/badge.svg)](https://github.com/LakanHaraya/dirstructgen/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/github/v/tag/LakanHaraya/dirstructgen)](https://github.com/LakanHaraya/dirstructgen/tags)
+[![CI](https://github.com/LakanHaraya/sangaylikha/actions/workflows/ci.yml/badge.svg)](https://github.com/LakanHaraya/sangaylikha/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/github/v/tag/LakanHaraya/sangaylikha)](https://github.com/LakanHaraya/sangaylikha/tags)
 [![Python](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org/)
-[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-blue)](https://github.com/LakanHaraya/dirstructgen)
-[![Dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen)](https://github.com/LakanHaraya/dirstructgen)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-blue)](https://github.com/LakanHaraya/sangaylikha)
+[![Dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen)](https://github.com/LakanHaraya/sangaylikha)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 Ang **sangaylikha** ay isang zero-runtime-dependency Python CLI na sumusuri ng directory at gumagawa ng Markdown tree structure.
@@ -39,8 +39,8 @@ nito ang Python standard library sa normal na paggamit.
 Kunin muna ang repository:
 
 ```bash
-git clone https://github.com/LakanHaraya/dirstructgen.git
-cd dirstructgen
+git clone https://github.com/LakanHaraya/sangaylikha.git
+cd sangaylikha
 ```
 
 I-install sa editable mode:
@@ -86,7 +86,7 @@ sangaylikha -l ./src
 Itakda ang output file at pamagat:
 
 ```bash
-sangaylikha -l ./src -b docs/PROYEKTO_TREE.md -p "Estruktura ng Proyekto"
+sangaylikha -l ./src -r docs/PROYEKTO_TREE.md -p "Estruktura ng Proyekto"
 ```
 
 Ipakita ang mabilisang tulong:
@@ -108,20 +108,47 @@ sangaylikha --tulong landas
 sangaylikha -t pamagat
 ```
 
+## Sintaksis
+
+```
+sangaylikha [MGA OPSIYON]...
+sangaylikha {? | (-t | -h | --tulong) [PAKSA]}
+```
+
+**Notasyon:** `[...]` = opsiyonal · `<...>` = kailangan · `|` = alternatibo · `...` = maaaring ulitin
+
+### Mga anyo ng invocation
+
+```bash
+sangaylikha                        # default: i-scan ang ., DIREKTORYO.md
+sangaylikha [MGA OPSIYON]...        # may flags
+sangaylikha ?                      # quick help
+sangaylikha --tulong               # full help
+sangaylikha --tulong <PAKSA>       # option-specific help
+sangaylikha -v                     # bersiyon
+```
+
+### Exit codes
+
+| Code | Kahulugan |
+|---|---|
+| `0` | Success |
+| `1` | Error (path not found, invalid flag, atbp.) |
+
 ## Mga command-line option
 
 | Maikling flag | Filipino option | English alias | Paglalarawan |
 |---|---|---|---|
 | `-l` | `--landas` | `--path` | Target na direktoryo. Default: `.` |
-| `-b` | `--labas` | `--output` | Output markdown file. Default: `DIREKTORYO.md` |
+| `-r` | `--resulta` | `--output` | Output markdown file. Default: `DIREKTORYO.md` |
 | `-w` | `--balewala` | `--ignore` | Karagdagang pangalan o pattern na hindi isasama |
 | `-p` | `--pamagat` | `--title` | Pamagat sa Markdown |
 | `-t`, `-h` | `--tulong` | `--help` | Ipakita ang help |
-| `-v` | `--bersyon` | `--version` | Ipakita ang bersiyon |
+| `-v` | `--bersiyon` | `--version` | Ipakita ang bersiyon |
 | `-k` | `--wika` | `--lang` | Wika ng interface: `auto`, `en`, `fil` |
 | — | `--huwag-gitignore` | `--no-gitignore` | Huwag basahin ang root `.gitignore` |
-| — | `--isama-output` | `--include-output` | Isama ang output file sa tree |
-| — | `--verbose` | — | Ipakita ang context help bago bumuo ng tree |
+| — | `--isama-resulta` | `--include-output` | Isama ang output file sa tree |
+| — | `--masalita` | `--verbose` | Ipakita ang context help bago bumuo ng tree |
 
 ### Mga halimbawa ng ignore patterns
 
@@ -131,7 +158,7 @@ Hindi isasama ang ilang pangalan o file patterns:
 sangaylikha -w build dist "*.log" "*.tmp"
 ```
 
-I-quote ang glob patterns upang ang Sangaylikha ang tumugma sa mga
+I-quote ang glob patterns upang ang sangaylikha ang tumugma sa mga
 pangalan, sa halip na ang shell ang mag-expand sa mga ito.
 
 ## Wika
@@ -269,7 +296,7 @@ project/
 
 Kung ang output path ay nasa directory na hindi pa umiiral, awtomatikong
 lilikhain ang parent directory. Bilang default, hindi isinasama sa tree
-ang output file batay sa basename nito. Gamitin ang `--isama-output`
+ang output file batay sa basename nito. Gamitin ang `--isama-resulta`
 kung nais itong isama.
 
 ## Development
@@ -277,14 +304,16 @@ kung nais itong isama.
 Gumawa ng virtual environment:
 
 ### Windows (PowerShell)
-``` powershell
+
+```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install -e ".[dev]"
 ```
 
 ### Linux / macOS
-```
+
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e ".[dev]"
@@ -294,47 +323,50 @@ python -m pip install -e ".[dev]"
 
 Patakbuhin ang tests:
 
-``` bash
+```bash
 python -m pytest -v
 ```
 
 Patakbuhin ang Ruff lint check:
-```
+
+```bash
 ruff check .
 ```
 
 Suriin ang formatting:
-```
+
+```bash
 ruff format --check .
 ```
 
 ### Continuous Integration
 
 Ang GitHub Actions workflow ay nagpapatakbo ng lint, format check, at
-tests sa sumusunod na matrix (6 na jobs):
+tests sa sumusunod na matrix (7 na jobs):
 
-| Operating system	| Python |
-| --- | --- | 
-| Ubuntu 24.04	| 3.11 |
-| Ubuntu latest	| 3.11 | 
-| Ubuntu latest	| 3.12 | 
-| Ubuntu latest	| 3.15 | 
-| Windows latest | 3.11 | 
-| macOS latest	| 3.11 | 
+| Operating system | Python |
+|---|---|
+| Ubuntu 24.04 | 3.11 |
+| Ubuntu latest | 3.12 |
+| Ubuntu latest | 3.13 |
+| Ubuntu latest | 3.14 |
+| Ubuntu latest | 3.15 |
+| Windows latest | 3.12 |
+| macOS latest | 3.12 |
 
 Ang CI status ay makikita sa badge sa itaas ng dokumentong ito.
 
 ## Project structure
 
-``` text
-dirstructgen/
+```text
+sangaylikha/
 ├── .github/
 │   └── workflows/
 │       └── ci.yml
 ├── .vscode/
 │   ├── launch.json
 │   └── settings.json
-├── dirstructgen/
+├── sangaylikha/
 │   ├── locales/
 │   │   ├── en.py
 │   │   └── fil.py
@@ -359,51 +391,23 @@ dirstructgen/
 
 ## Roadmap
 
-Mga ideyang nakatala para sa mga susunod na bersyon:
+Mga ideyang nakatala para sa mga susunod na bersiyon:
 
-- Nested ``.gitignore`` support.
+- Nested `.gitignore` support.
 - Mas malawak na wildcard at negation pattern support.
-- ``--max-depth`` option.
+- `--max-depth` option.
 - JSON at plain-text output formats.
-- ``--dirs-only`` at ``--files-only`` options.
+- `--dirs-only` at `--files-only` options.
 
 Ang mga ito ay planado lamang at hindi bahagi ng kasalukuyang
 functionality.
 
-## English Compatibility
-
-Para sa English users at scripts, ang mga English aliases ay gumagana
-pa rin:
-
-- ``dirstructgen`` (command alias)
-- ``--path`` (para sa ``--landas``)
-- ``--output`` (para sa ``--labas``)
-- ``--ignore`` (para sa ``--balewala``)
-- ``--title`` (para sa ``--pamagat``)
-- ``--help`` (para sa ``--tulong``)
-- ``--version`` (para sa ``--bersyon``)
-- ``--lang`` (para sa ``--wika``)
-- ``--no-gitignore`` (para sa ``--huwag-gitignore``)
-- ``--include-output`` (para sa ``--isama-output``)
-
-Ang English short flags (``-o``, ``-i``) ay hindi sinusuportahan sa
-Filipino-first release. Gamitin ang long form o ang bagong Filipino
-short flags (``-b``, ``-w``).
-
-Para sa English interface:
-``` bash
-sangaylikha -k en --tulong
-```
-
 ## Changelog
+
 Tingnan ang [CHANGELOG.md](CHANGELOG.md) para sa tala ng mga pagbabago
-sa bawat bersiyon.
+sa bawat bersyon.
 
 ## Lisensiya
+
 Ipinamamahagi ang sangaylikha sa ilalim ng **MIT License**. Tingnan ang
 [LICENSE](LICENSE) para sa buong teksto ng lisensiya.
-
----
----
-
-###### Nilikha mula sa ❤️

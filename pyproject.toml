@@ -8,6 +8,12 @@ authors = [{name = "Lakan Haraya Dima"}]
 license = {text = "MIT"}
 keywords = ["directory", "tree", "markdown", "documentation", "filipino", "i18n"]
 
+[project.urls]
+Homepage = "https://github.com/LakanHaraya/sangaylikha"
+Repository = "https://github.com/LakanHaraya/sangaylikha"
+Issues = "https://github.com/LakanHaraya/sangaylikha/issues"
+Changelog = "https://github.com/LakanHaraya/sangaylikha/blob/Pangunahin/CHANGELOG.md"
+
 [project.optional-dependencies]
 dev = [
     "pytest>=8.0",

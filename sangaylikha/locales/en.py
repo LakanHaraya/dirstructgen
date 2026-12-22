@@ -48,7 +48,7 @@ STRINGS = {
     # Syntax section (bagong v0.5.0)
     "help.syntax.header": "SYNTAX:",
     "help.syntax.notation": (
-        "Notation:"
+        "Notation: "
         "   [...] = optional, "
         "   <...> = required, "
         "   | = alternative, "
