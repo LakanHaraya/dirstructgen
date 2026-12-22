@@ -10,12 +10,21 @@ at ang proyektong ito ay sumusunod sa [Semantic Versioning](https://semver.org/)
 ## [Hindi pa nailalabas]
 
 ### Pinaplano
-- Suporta sa nested `.gitignore` (subdirectory level)
+- Nested `.gitignore` support (subdirectory level)
 - Wildcard patterns sa `.gitignore` (`**/node_modules`)
 - Negation patterns (`!important.log`)
-- `--max-depth` na flag
+- `--lalim <N>` na flag
 - JSON at TXT output format
-- `--dirs-only` at `--files-only` na flag
+- `--dirs-lang` at `--files-lang` na flag
+
+### Isinasaalang-alang
+- Project config (`.sangaylikha.toml` o katumbas)
+- Dry-run at overwrite prompt (`--pasilip`, `-y`/`--opo`)
+- Symlink target cleanup (alisin ang `\\?\` prefix)
+- Mermaid output format
+- Cisco IOS-style help
+- PyPI publishing
+- Lisensya: GPLv3 consideration
 
 ---
 

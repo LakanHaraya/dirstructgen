@@ -391,21 +391,46 @@ sangaylikha/
 
 ## Roadmap
 
-Mga ideyang nakatala para sa mga susunod na bersiyon:
+### Planado
 
-- Nested `.gitignore` support.
-- Mas malawak na wildcard at negation pattern support.
-- `--max-depth` option.
+Mga ideyang malinaw nang naisip para sa mga susunod na bersiyon:
+
+- Nested `.gitignore` support (subdirectory level).
+- Mas malawak na wildcard at negation pattern support (`**/node_modules`, `!important.log`).
+- `--lalim <N>` option.
 - JSON at plain-text output formats.
-- `--dirs-only` at `--files-only` options.
+- `--dirs-lang` at `--files-lang` options.
 
-Ang mga ito ay planado lamang at hindi bahagi ng kasalukuyang
-functionality.
+### Isinasaalang-alang
+
+Mga ideyang naitala pero hindi pa naikakatuwiran sa aktuwal na pangangailangan:
+
+- Project config (`.sangaylikha.toml`) — project-specific defaults.
+- Dry-run at overwrite prompt — `--pasilip`, `-y`/`--opo`.
+- Symlink target cleanup — alisin ang `\\?\` prefix sa Windows display.
+- Mermaid output format — flowchart-style rendering.
+- Cisco IOS-style help (`?` sa lahat ng posisyon, `tulong` keyword).
+- PyPI publishing — para sa `pip install sangaylikha`.
+- Lisensiya: talakayan para sa GPLv3 (kasalukuyang MIT).
+
+### Wala sa Saklaw
+
+Mga ideyang tinanggihan dahil labag sa LNDH engineering philosophy (*simple but technically sound*):
+
+- Three-stage architecture (scanner/tree/renderer) — over-engineering para sa kasalukuyang sukat.
+- Parallel scanning — walang performance issue sa kasalukuyang scale.
+- Plugin system — walang third-party developers.
+- Web UI — CLI-only ang tool.
+- File-content analysis o AI integration.
+
+Ang mga ito ay pinaplano lamang at hindi bahagi ng kasalukuyang functionality.
+
+---
 
 ## Changelog
 
 Tingnan ang [CHANGELOG.md](CHANGELOG.md) para sa tala ng mga pagbabago
-sa bawat bersyon.
+sa bawat bersiyon.
 
 ## Lisensiya
 
