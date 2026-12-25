@@ -108,3 +108,116 @@ def test_detect_language_ignores_system_lang(monkeypatch):
     monkeypatch.setenv("LC_MESSAGES", "en_US")
     monkeypatch.setenv("LANGUAGE", "en")
     assert i18n.detect_language() == "fil"
+
+
+# ---------- v0.6.0: path-based ignore ----------
+
+
+def test_should_ignore_path_basic():
+    """-w "src/file.txt" — path-based match (v0.6.0)."""
+    assert should_ignore("file.txt", {"src/file.txt"}, "src/file.txt")
+    assert not should_ignore("file.txt", {"src/file.txt"}, "other/file.txt")
+
+
+def test_should_ignore_path_glob():
+    """-w "src/*.log" — single-level glob (* does not cross /)."""
+    assert should_ignore("app.log", {"src/*.log"}, "src/app.log")
+    assert not should_ignore("app.log", {"src/*.log"}, "src/sub/app.log")
+
+
+def test_should_ignore_root_only():
+    """-w "/file.txt" — root-only match (leading slash)."""
+    assert should_ignore("file.txt", {"/file.txt"}, "file.txt")
+    assert not should_ignore("file.txt", {"/file.txt"}, "sub/file.txt")
+
+
+def test_should_ignore_basename_still_works():
+    """Backward compat: -w "file.txt" — basename match (anywhere)."""
+    assert should_ignore("file.txt", {"file.txt"}, "any/depth/file.txt")
+    assert should_ignore("file.txt", {"file.txt"}, "file.txt")
+
+
+def test_should_ignore_backslash_normalized():
+    """Windows pattern: -w "src\\file.txt" = -w "src/file.txt"."""
+    assert should_ignore("file.txt", {"src\\file.txt"}, "src/file.txt")
+
+
+# ---------- v0.6.0: --isama force-include ----------
+
+
+def test_force_include_overrides_default(tmp_path):
+    """--isama .vscode — show kahit nasa DEFAULT_IGNORE."""
+    (tmp_path / ".vscode").mkdir()
+    (tmp_path / ".vscode" / "settings.json").write_text("")
+    (tmp_path / "README.md").write_text("")
+
+    tree = generate_tree(
+        str(tmp_path),
+        DEFAULT_IGNORE,
+        include_patterns={".vscode"},
+    )
+    text = "\n".join(tree)
+    assert ".vscode" in text
+    assert "settings.json" in text
+
+
+def test_force_include_overrides_gitignore(tmp_path):
+    """--isama build — show kahit nasa .gitignore."""
+    (tmp_path / "build").mkdir()
+    (tmp_path / "build" / "output.txt").write_text("")
+
+    patterns = DEFAULT_IGNORE | {"build"}
+    tree = generate_tree(
+        str(tmp_path),
+        patterns,
+        include_patterns={"build"},
+    )
+    text = "\n".join(tree)
+    assert "build" in text
+    assert "output.txt" in text
+
+
+def test_force_include_overrides_w(tmp_path):
+    """--isama foo.txt -w foo.txt — --isama wins."""
+    (tmp_path / "foo.txt").write_text("")
+
+    tree = generate_tree(
+        str(tmp_path),
+        {"foo.txt"},
+        include_patterns={"foo.txt"},
+    )
+    assert "foo.txt" in "\n".join(tree)
+
+
+def test_force_include_path(tmp_path):
+    """--isama "src/lib" — path-based include."""
+    (tmp_path / "src" / "lib").mkdir(parents=True)
+    (tmp_path / "src" / "lib" / "KTR.h").write_text("")
+    (tmp_path / "src" / "other").mkdir()
+    (tmp_path / "src" / "other" / "X.h").write_text("")
+
+    tree = generate_tree(
+        str(tmp_path),
+        {"lib"},
+        include_patterns={"src/lib"},
+    )
+    text = "\n".join(tree)
+    assert "KTR.h" in text
+    assert "X.h" in text
+
+
+def test_force_include_basename(tmp_path):
+    """--isama "*.md" — force-include all .md files."""
+    (tmp_path / "a.md").write_text("")
+    (tmp_path / "b.md").write_text("")
+    (tmp_path / "c.txt").write_text("")
+
+    tree = generate_tree(
+        str(tmp_path),
+        {"*.md"},
+        include_patterns={"*.md"},
+    )
+    text = "\n".join(tree)
+    assert "a.md" in text
+    assert "b.md" in text
+    assert "c.txt" in text

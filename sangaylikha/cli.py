@@ -51,6 +51,33 @@ def _build_parser() -> argparse.ArgumentParser:
         default=[],
         help=i18n._("opt.ignore"),
     )
+    # --------------------------------------------------------
+    # -i, --isama — Force-include patterns (v0.6.0)
+    #
+    # BAKIT may bagong flag?
+    #   Sa dogfooding ng LundayHangin (2026-12-25), natuklasan na
+    #   hindi ma-include ang `.vscode/` (nasa DEFAULT_IGNORE).
+    #   Ang `-i .vscode` ay force-include — overrides lahat ng
+    #   ignore patterns.
+    #
+    # BAKIT `-i` (dating `--ignore` sa v0.2.1)?
+    #   Available na ang `-i` pagkatapos ng v0.3.0 (rename sa
+    #   `-w/--balewala`). Ang `isama` = Filipino para sa "include".
+    #   Natural pairing: `-w balewala` (exclude) vs `-i isama` (include).
+    #
+    # BAKIT may `--isama-resulta` na? Hindi ba conflict?
+    #   Hindi — `--isama` ay tumatanggap ng arguments (`-i foo`),
+    #   `--isama-resulta` ay boolean flag. Magkaibang argparse
+    #   entry, walang conflict. Ang name lang ay similar prefix.
+    # --------------------------------------------------------
+    parser.add_argument(
+        "-i",
+        "--isama",
+        dest="include",
+        nargs="*",
+        default=[],
+        help=i18n._("opt.include"),
+    )
     parser.add_argument(
         "-p",
         "--pamagat",
@@ -165,6 +192,10 @@ def main(argv: list[str] | None = None) -> int:
         patterns |= load_gitignore(args.path)
     patterns |= set(args.ignore)
 
+    # Build include patterns (v0.6.0) — force-include overrides
+    # lahat ng ignore patterns. Priority check ay nasa core.py.
+    include_patterns = set(args.include) if args.include else None
+
     # Include/exclude output file
     output_name = os.path.basename(args.output)
     if args.include_output:
@@ -176,7 +207,12 @@ def main(argv: list[str] | None = None) -> int:
     if args.verbose:
         print_context_help(args)
 
-    tree = generate_tree(args.path, patterns, include_name=include_name)
+    tree = generate_tree(
+        args.path,
+        patterns,
+        include_name=include_name,
+        include_patterns=include_patterns,
+    )
     title = args.title or i18n._("default.title")
     save_markdown(tree, args.output, title)
     print(i18n._("success.created", path=args.output))

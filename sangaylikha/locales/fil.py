@@ -18,6 +18,7 @@ STRINGS = {
     "opt.path": "Target na direktoryo (default: kasalukuyang direktoryo)",
     "opt.output": "Output markdown file (default: DIREKTORYO.md)",
     "opt.ignore": "Karagdagang pangalan/pattern na babalewalain (space-separated)",
+    "opt.include": "Mga pattern na sapilitang isasama (override lahat ng ignores)",
     "opt.title": "Pamagat ng markdown (default: 'Estruktura ng Direktoryo')",
     "opt.no_gitignore": "Huwag paganahin ang .gitignore loading",
     "opt.include_output": "Isama ang output file sa tree",

@@ -70,12 +70,20 @@ def test_p_is_now_pamagat_not_path():
     assert args.path == "."  # default pa rin
 
 
-def test_old_o_i_removed():
-    """-o at -i ay tinanggal na (dating output/ignore)."""
+def test_old_o_removed():
+    """-o ay tinanggal na (dating --output)."""
     with pytest.raises(SystemExit):
         _build_parser().parse_args(["-o", "out.md"])
-    with pytest.raises(SystemExit):
-        _build_parser().parse_args(["-i", "foo"])
+
+
+def test_old_i_was_ignore_now_isama():
+    """Sa v0.3.0, -i ay tinanggal (dating --ignore).
+
+    Sa v0.6.0, -i ay ibinalik bilang --isama (bagong kahulugan:
+    force-include). Ito ay hindi backward compat sa dating -i.
+    """
+    args = _build_parser().parse_args(["-i", "foo"])
+    assert args.include == ["foo"]
 
 
 # ---------- _handle_help ----------
@@ -180,3 +188,25 @@ def test_english_alias_verbose_still_works():
     """Ang --verbose (English alias) ay gumagana pa rin."""
     args = _build_parser().parse_args(["--verbose"])
     assert args.verbose is True
+
+
+# ---------- v0.6.0: -i/--isama force-include ----------
+
+
+def test_short_isama():
+    """Ang -i ay para sa --isama (force-include)."""
+    args = _build_parser().parse_args(["-i", ".vscode"])
+    assert args.include == [".vscode"]
+
+
+def test_isama_multiple():
+    """-i .pio .vscode — multiple force-include patterns."""
+    args = _build_parser().parse_args(["-i", ".pio", ".vscode"])
+    assert args.include == [".pio", ".vscode"]
+
+
+def test_isama_and_w_together():
+    """-i .vscode -w "*.log" — pareho gumagana (different dest)."""
+    args = _build_parser().parse_args(["-i", ".vscode", "-w", "*.log"])
+    assert args.include == [".vscode"]
+    assert args.ignore == ["*.log"]

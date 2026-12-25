@@ -10,12 +10,80 @@ at ang proyektong ito ay sumusunod sa [Semantic Versioning](https://semver.org/)
 ## [Hindi pa nailalabas]
 
 ### Pinaplano
-- Suporta sa nested `.gitignore` (subdirectory level)
+- Nested `.gitignore` support (subdirectory level)
 - Wildcard patterns sa `.gitignore` (`**/node_modules`)
 - Negation patterns (`!important.log`)
-- `--max-depth` na flag
+- `--lalim <N>` na flag
 - JSON at TXT output format
-- `--dirs-only` at `--files-only` na flag
+- `--dirs-lang` at `--files-lang` na flag
+
+### Isinasaalang-alang
+- Project config (`.sangaylikha.toml` o katumbas)
+- Dry-run at overwrite prompt (`--pasilip`, `-y`/`--opo`)
+- Symlink target cleanup (alisin ang `\\?\` prefix)
+- Mermaid output format
+- Cisco IOS-style help
+- PyPI publishing
+- Lisensya: GPLv3 consideration
+
+---
+
+## [0.6.0] — 2026-12-26
+
+### Nadagdag
+
+- **Path-based `-w` (Git-like semantics):**
+  - No slash: basename match (anywhere in tree)
+  - With slash: root-relative path match (single-level)
+  - Leading slash: root-only match (exact)
+  - Backslash normalization: `\` → `/` (Windows-friendly)
+- **`-i/--isama` force-include patterns:** overrides `DEFAULT_IGNORE`,
+  `.gitignore`, and `-w`. Priority: `--isama` > `-w` > `.gitignore` > `DEFAULT_IGNORE`.
+- Bagong function: `should_include()` sa `ignore.py`
+- Bagong helpers: `_match_path()`, `_matches_any()` sa `ignore.py`
+- Bagong tests:
+  - `test_should_ignore_path_basic` (test_core)
+  - `test_should_ignore_path_glob` (test_core)
+  - `test_should_ignore_root_only` (test_core)
+  - `test_should_ignore_basename_still_works` (test_core)
+  - `test_should_ignore_backslash_normalized` (test_core)
+  - `test_force_include_overrides_default` (test_core)
+  - `test_force_include_overrides_gitignore` (test_core)
+  - `test_force_include_overrides_w` (test_core)
+  - `test_force_include_path` (test_core)
+  - `test_force_include_basename` (test_core)
+  - `test_old_o_removed` (test_cli)
+  - `test_old_i_was_ignore_now_isama` (test_cli)
+  - `test_short_isama` (test_cli)
+  - `test_isama_multiple` (test_cli)
+  - `test_isama_and_w_together` (test_cli)
+- Bagong README sections: path-based ignore examples, force-include
+  section, priority order clarification
+
+### Inayos
+
+- **Finding 3 mula sa LundayHangin dogfooding (2026-12-25):**
+  `-w "assets\img\file.png"` ay hindi gumagana dati dahil basename-only
+  ang matching. Ngayon: path-based — gumagana ang pattern na may `/`
+  o `\` separator.
+- README: `--huwag-gitignore` clarification (hindi nag-aalis sa `DEFAULT_IGNORE`)
+- README: Limitasyon section updated (single-level path matching,
+  per-entry `--isama` limitation)
+- Split: `test_old_o_i_removed` → `test_old_o_removed` +
+  `test_old_i_was_ignore_now_isama`
+
+### Nabago
+
+- `should_ignore()` ay tumatanggap na ng `rel_path` parameter
+  (backward compat: default `""`)
+- `generate_tree()` ay may bagong `include_patterns` parameter
+- Priority order: `--isama` > `-w` > `.gitignore` > `DEFAULT_IGNORE`
+
+### Migration mula v0.5.0
+
+- Walang breaking changes
+- Backward compat: `-w "file.txt"` (basename-only patterns) ay gumagana pa rin
+- Bagong available: path-based `-w`, `-i/--isama`
 
 ---
 
