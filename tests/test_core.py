@@ -108,3 +108,35 @@ def test_detect_language_ignores_system_lang(monkeypatch):
     monkeypatch.setenv("LC_MESSAGES", "en_US")
     monkeypatch.setenv("LANGUAGE", "en")
     assert i18n.detect_language() == "fil"
+
+
+# ---------- v0.6.0: path-based ignore ----------
+
+
+def test_should_ignore_path_basic():
+    """-w "src/file.txt" — path-based match (v0.6.0)."""
+    assert should_ignore("file.txt", {"src/file.txt"}, "src/file.txt")
+    assert not should_ignore("file.txt", {"src/file.txt"}, "other/file.txt")
+
+
+def test_should_ignore_path_glob():
+    """-w "src/*.log" — single-level glob (* does not cross /)."""
+    assert should_ignore("app.log", {"src/*.log"}, "src/app.log")
+    assert not should_ignore("app.log", {"src/*.log"}, "src/sub/app.log")
+
+
+def test_should_ignore_root_only():
+    """-w "/file.txt" — root-only match (leading slash)."""
+    assert should_ignore("file.txt", {"/file.txt"}, "file.txt")
+    assert not should_ignore("file.txt", {"/file.txt"}, "sub/file.txt")
+
+
+def test_should_ignore_basename_still_works():
+    """Backward compat: -w "file.txt" — basename match (anywhere)."""
+    assert should_ignore("file.txt", {"file.txt"}, "any/depth/file.txt")
+    assert should_ignore("file.txt", {"file.txt"}, "file.txt")
+
+
+def test_should_ignore_backslash_normalized():
+    """Windows pattern: -w "src\\file.txt" = -w "src/file.txt"."""
+    assert should_ignore("file.txt", {"src\\file.txt"}, "src/file.txt")
