@@ -44,6 +44,7 @@ def print_quick_help() -> None:
     _flag_line("-l, --landas <DIR>", _("opt.path"))
     _flag_line("-r, --resulta <FILE>", _("opt.output"))
     _flag_line("-w, --balewala <PAT>...", _("opt.ignore"))
+    _flag_line("-i, --isama <PAT>...", _("opt.include"))
     _flag_line("-p, --pamagat <TEXT>", _("opt.title"))
     print()
     print(_("help.quick.more_header"))
@@ -62,6 +63,7 @@ def print_full_help() -> None:
     _flag_line("-l, --landas <DIR>", _("opt.path"))
     _flag_line("-r, --resulta <FILE>", _("opt.output"))
     _flag_line("-w, --balewala <PAT>...", _("opt.ignore"))
+    _flag_line("-i, --isama <PAT>...", _("opt.include"))
     _flag_line("-p, --pamagat <TEXT>", _("opt.title"))
     _flag_line("--huwag-gitignore", _("opt.no_gitignore"))
     _flag_line("--isama-resulta", _("opt.include_output"))
@@ -113,6 +115,7 @@ _OPTION_HELP: dict[str, tuple[str, str]] = {
     "output": ("-r, --resulta <FILE>", "opt.output"),
     "balewala": ("-w, --balewala <PAT>...", "opt.ignore"),
     "ignore": ("-w, --balewala <PAT>...", "opt.ignore"),
+    "isama": ("-i, --isama <PAT>...", "opt.include"),
     "pamagat": ("-p, --pamagat <TEXT>", "opt.title"),
     "title": ("-p, --pamagat <TEXT>", "opt.title"),
     "wika": ("-k, --wika <auto|fil|en>", "opt.lang"),

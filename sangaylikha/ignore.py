@@ -174,3 +174,21 @@ def should_ignore(name: str, patterns: set[str], rel_path: str = "") -> bool:
     should_ignore(name, patterns) ay tuloy-tuloy.
     """
     return _matches_any(name, rel_path, patterns)
+
+
+def should_include(name: str, patterns: set[str], rel_path: str = "") -> bool:
+    """True kung tumutugma ang name o rel_path sa alinmang include pattern.
+
+    Ginagamit para sa `-i/--isama` (force-include) — overrides
+    lahat ng ignore patterns (DEFAULT_IGNORE, .gitignore, -w).
+
+    Semantics: pareho ng should_ignore() — Git-like pattern matching.
+
+    Ito ay per-entry filter, hindi path traversal. Kung ang
+    parent directory ay ignored, hindi narating ang child —
+    kaya hindi ito ma-force-include ng `-i`. Workaround:
+    i-include din ang parent (hal. `-i .vscode -i .vscode/settings.json`).
+    Ito ay documented limitation; wala pang negation (`!pattern`)
+    support (deferred sa v0.7.0).
+    """
+    return _matches_any(name, rel_path, patterns)

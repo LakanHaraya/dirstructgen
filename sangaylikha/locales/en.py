@@ -18,6 +18,7 @@ STRINGS = {
     "opt.path": "Target directory to scan (default: current directory)",
     "opt.output": "Output markdown file (default: DIREKTORYO.md)",
     "opt.ignore": "Additional names/patterns to ignore (space-separated)",
+    "opt.include": "Force-include patterns (override all ignores)",
     "opt.title": "Markdown title (default: 'Directory Structure')",
     "opt.no_gitignore": "Disable .gitignore loading",
     "opt.include_output": "Include the output file in the tree",
