@@ -20,7 +20,10 @@ ang tool na ito: Filipino ang default na wika at ang mga pangunahing command.
   (maaaring hindi paganahin).
 - May built-in default ignore patterns para sa karaniwang development
   artifacts.
-- Tumatanggap ng karagdagang ignore patterns na may glob matching.
+- Tumatanggap ng karagdagang ignore patterns — basename o path-based
+  (Git-like), may glob support.
+- Maaaring force-include ang mga pattern na nasa ignore rules
+  (`-i/--isama`).
 - Maaaring piliting isama ang output file sa tree.
 - Ipinapakita ang symbolic links bilang `link -> target` nang hindi
   sinusundan ang mga ito.
@@ -89,6 +92,12 @@ Itakda ang output file at pamagat:
 sangaylikha -l ./src -r docs/PROYEKTO_TREE.md -p "Estruktura ng Proyekto"
 ```
 
+Force-include ang pattern na nasa ignore rules:
+
+```bash
+sangaylikha -i .vscode
+```
+
 Ipakita ang mabilisang tulong:
 
 ```bash
@@ -142,6 +151,7 @@ sangaylikha -v                     # bersiyon
 | `-l` | `--landas` | `--path` | Target na direktoryo. Default: `.` |
 | `-r` | `--resulta` | `--output` | Output markdown file. Default: `DIREKTORYO.md` |
 | `-w` | `--balewala` | `--ignore` | Karagdagang pangalan o pattern na hindi isasama |
+| `-i` | `--isama` | — | Force-include patterns (override lahat ng ignore) |
 | `-p` | `--pamagat` | `--title` | Pamagat sa Markdown |
 | `-t`, `-h` | `--tulong` | `--help` | Ipakita ang help |
 | `-v` | `--bersiyon` | `--version` | Ipakita ang bersiyon |
@@ -152,14 +162,57 @@ sangaylikha -v                     # bersiyon
 
 ### Mga halimbawa ng ignore patterns
 
-Hindi isasama ang ilang pangalan o file patterns:
+**Basename match (anywhere):**
 
 ```bash
 sangaylikha -w build dist "*.log" "*.tmp"
 ```
 
+**Path-based match (Git-like):**
+
+```bash
+# Isang partikular na file
+sangaylikha -w "assets/img/baybayin-lundayhangin.png"
+
+# Isang partikular na directory
+sangaylikha -w "src/lib"
+
+# Single-level glob (* hindi tumutugma sa /)
+sangaylikha -w "src/*.log"
+
+# Root-only match (leading slash)
+sangaylikha -w "/file.txt"
+```
+
+**Kung may espasyo sa filename o folder name, i-quote:**
+
+```bash
+sangaylikha -w "spaces in names" "my file.txt"
+sangaylikha -l "C:\Users\pablo\Documents\My Folder"
+```
+
 I-quote ang glob patterns upang ang sangaylikha ang tumugma sa mga
 pangalan, sa halip na ang shell ang mag-expand sa mga ito.
+
+### Force-include patterns
+
+Force-include ang pattern na nasa `DEFAULT_IGNORE`, `.gitignore`, o `-w`:
+
+```bash
+# Isang pattern
+sangaylikha -i .vscode
+
+# Maramihang pattern
+sangaylikha -i .pio .vscode
+
+# Path-based
+sangaylikha -i "src/lib"
+
+# --isama ay nananaig sa -w
+sangaylikha -i file.txt -w file.txt
+```
+
+**Priority:** `--isama` > `-w` > `.gitignore` > `DEFAULT_IGNORE`.
 
 ## Wika
 
@@ -176,12 +229,14 @@ sangaylikha -k en --tulong
 Para sa isang session:
 
 **PowerShell:**
+
 ```powershell
 $env:LNDH_LANG = "en"
 sangaylikha --tulong
 ```
 
 **Linux o macOS:**
+
 ```bash
 LNDH_LANG=en sangaylikha --tulong
 ```
@@ -209,13 +264,15 @@ Sinusuportahan din ang mga alias:
 
 ## Paano gumagana ang ignore rules
 
-Pinagsasama ng sangaylikha ang mga sumusunod na source ng ignore patterns:
+Priority (pinakamataas sa pinakamababa):
 
-1. **Built-in defaults** — karaniwang version-control, Python, Node.js,
+1. **`-i/--isama`** — force-include. Kung tumugma, isasama ang entry
+   kahit nasa ignore rules pa.
+2. **`-w/--balewala`** — custom exclude patterns.
+3. **Root `.gitignore`** — binabasa bilang simpleng listahan ng patterns
+   (maliban kung `--huwag-gitignore`).
+4. **Built-in defaults** — karaniwang version-control, Python, Node.js,
    IDE, OS, at build artifacts.
-2. **Root `.gitignore`** — binabasa bilang simpleng listahan ng patterns,
-   maliban kung ginamit ang `--huwag-gitignore`.
-3. **Custom patterns** — mga value na ipinasa sa `-w` / `--balewala`.
 
 Kabilang sa built-in defaults ang:
 
@@ -242,7 +299,8 @@ dist
 
 **Tandaan:** Ang `--huwag-gitignore` ay hindi nag-aalis sa built-in
 defaults o sa custom patterns. Pinipigilan lamang nito ang pag-load ng
-`.gitignore`.
+`.gitignore`. Kung gusto mong isama ang isang pattern na nasa defaults
+(hal. `.vscode`), gamitin ang `-i .vscode`.
 
 ### Limitasyon ng `.gitignore` support
 
@@ -254,7 +312,11 @@ implementasyon ng Git ignore specification:
 - Hindi pa ganap na sinusuportahan ang Git-specific wildcard semantics
   gaya ng `**/`.
 - Hindi pa sinusuportahan ang negation rules gaya ng `!important.log`.
-- Ginagamit ang `fnmatch` matching sa pangalan ng bawat directory entry.
+- `-w` at `--isama`: single-level path matching (`src/*.log` ay hindi
+  tumutugma sa `src/sub/app.log`).
+- `--isama` ay per-entry, hindi path traversal — kung ignored ang parent
+  directory, hindi narating ang child. Workaround: i-include din ang
+  parent (hal. `-i .vscode -i .vscode/settings.json`).
 
 Tingnan ang `CHANGELOG.md` para sa mga pinaplanong pagpapahusay.
 
