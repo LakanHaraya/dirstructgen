@@ -28,6 +28,52 @@ at ang proyektong ito ay sumusunod sa [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [0.6.2] — 2026-12-27
+
+### ⚠️ Bumabasag na Pagbabago
+
+- **Flag renames:**
+  - `--isama-resulta` → `--pati-resulta` (Filipino flag)
+  - `--include-output` → `--with-output` (English alias)
+  - Ang mga lumang forms ay tinanggal — gamitin ang bago
+
+### Nadagdag
+
+- **English alias:** `--include` para sa `--isama`
+- **`docs/` folder:** README split sa landing page + 6 topic docs
+  - `docs/README.md` — index
+  - `docs/sintaksis.md` — CLI usage, options, exit codes
+  - `docs/balewala.md` — ignore rules, priority, patterns
+  - `docs/wika.md` — language detection, override
+  - `docs/resulta.md` — output format, symbolic links
+  - `docs/pagpapaunlad.md` — development, tests, CI, pag-aambag
+  - `docs/tatahakin.md` — roadmap
+- Bagong tests sa `tests/test_cli.py`:
+  - `test_pati_resulta`
+  - `test_with_output`
+  - `test_old_isama_resulta_removed`
+  - `test_old_include_output_removed`
+  - `test_include_alias`
+
+### Nabago
+
+- `README.md`: naging landing page (~60 lines) — trim sa essentials
+- Detalye sa `docs/` folder (dating nasa README)
+- `help.py`: updated sa bagong flag names
+
+### Inayos
+
+- Prefix ambiguity: `--is*` (dating `--isama` + `--isama-resulta`) — ngayon `--isama` at `--pati-resulta` (unique)
+- Prefix ambiguity: `--in*` (dating `--include` + `--include-output`) — ngayon `--include` at `--with-output` (unique)
+
+### Migration mula v0.6.1
+
+- `--isama-resulta` → `--pati-resulta`
+- `--include-output` → `--with-output`
+- Bagong available: `--include` (English alias para sa `--isama`)
+
+---
+
 ## [0.6.1] — 2026-12-27
 
 ### Nabago

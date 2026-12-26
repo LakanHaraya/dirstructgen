@@ -158,10 +158,34 @@ def test_configure_language_invalid_falls_back_to_fil(monkeypatch):
 # ---------- idinagdag sa v0.5.0 ----------
 
 
-def test_isama_resulta():
-    """Ang --isama-resulta ay para sa include_output."""
-    args = _build_parser().parse_args(["--isama-resulta"])
+def test_pati_resulta():
+    """Ang --pati-resulta ay para sa include_output."""
+    args = _build_parser().parse_args(["--pati-resulta"])
     assert args.include_output is True
+
+
+def test_with_output():
+    """Ang --with-output ay English alias para sa --pati-resulta."""
+    args = _build_parser().parse_args(["--with-output"])
+    assert args.include_output is True
+
+
+def test_old_isama_resulta_removed():
+    """Ang --isama-resulta ay tinanggal na sa v0.6.2."""
+    with pytest.raises(SystemExit):
+        _build_parser().parse_args(["--isama-resulta"])
+
+
+def test_old_include_output_removed():
+    """Ang --include-output ay tinanggal na sa v0.6.2."""
+    with pytest.raises(SystemExit):
+        _build_parser().parse_args(["--include-output"])
+
+
+def test_include_alias():
+    """Ang --include ay English alias para sa --isama."""
+    args = _build_parser().parse_args(["--include", "foo"])
+    assert args.include == ["foo"]
 
 
 def test_masalita():

@@ -1,6 +1,6 @@
 [project]
 name = "sangaylikha"
-version = "0.6.1"
+version = "0.6.2"
 description = "Matalinong tagalatag ng estruktura ng direktoryo sa Markdown"
 readme = "README.md"
 requires-python = ">=3.11"

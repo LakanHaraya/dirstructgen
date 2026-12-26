@@ -86,7 +86,7 @@ def print_full_help() -> None:
     _flag_line("-i, --isama <PAT>...", _("opt.include"))
     _flag_line("-p, --pamagat <TEXT>", _("opt.title"))
     _flag_line("--huwag-gitignore", _("opt.no_gitignore"))
-    _flag_line("--isama-resulta", _("opt.include_output"))
+    _flag_line("--pati-resulta", _("opt.include_output"))
     _flag_line("-k, --wika <auto|fil|en>", _("opt.lang"))
     _flag_line("--masalita", _("opt.verbose"))
     _flag_line("-v, --bersiyon", _("opt.version"))
@@ -113,7 +113,7 @@ def print_context_help(args) -> None:
     print(f"  {'isama':<14}:  {include_value}")
     print(f"  {'pamagat':<14}:  {args.title or _('default.title')}")
     print(f"  {'.gitignore':<14}:  {gitignore}")
-    print(f"  {'isama-resulta':<14}:  {include_output_value}")
+    print(f"  {'pati-resulta':<14}:  {include_output_value}")
     print(f"  {'wika':<14}:  {lang_value}")
     print()
 
@@ -131,6 +131,7 @@ _OPTION_HELP: dict[str, tuple[str, str]] = {
     "balewala": ("-w, --balewala <PAT>...", "opt.ignore"),
     "ignore": ("-w, --balewala <PAT>...", "opt.ignore"),
     "isama": ("-i, --isama <PAT>...", "opt.include"),
+    "include": ("-i, --isama <PAT>...", "opt.include"),
     "pamagat": ("-p, --pamagat <TEXT>", "opt.title"),
     "title": ("-p, --pamagat <TEXT>", "opt.title"),
     "wika": ("-k, --wika <auto|fil|en>", "opt.lang"),
@@ -141,8 +142,8 @@ _OPTION_HELP: dict[str, tuple[str, str]] = {
     "help": ("-t, -h, --tulong [PAKSA]", "opt.help"),
     "masalita": ("--masalita", "opt.verbose"),
     "verbose": ("--masalita", "opt.verbose"),
-    "isama-resulta": ("--isama-resulta", "opt.include_output"),
-    "include-output": ("--isama-resulta", "opt.include_output"),
+    "pati-resulta": ("--pati-resulta", "opt.include_output"),
+    "with-output": ("--pati-resulta", "opt.include_output"),
     "huwag-gitignore": ("--huwag-gitignore", "opt.no_gitignore"),
     "no-gitignore": ("--huwag-gitignore", "opt.no_gitignore"),
 }
