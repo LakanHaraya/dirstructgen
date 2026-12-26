@@ -182,6 +182,12 @@ def test_old_include_output_removed():
         _build_parser().parse_args(["--include-output"])
 
 
+def test_include_alias():
+    """Ang --include ay English alias para sa --isama."""
+    args = _build_parser().parse_args(["--include", "foo"])
+    assert args.include == ["foo"]
+
+
 def test_masalita():
     """Ang --masalita ay para sa verbose."""
     args = _build_parser().parse_args(["--masalita"])

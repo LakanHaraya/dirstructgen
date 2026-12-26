@@ -131,6 +131,7 @@ _OPTION_HELP: dict[str, tuple[str, str]] = {
     "balewala": ("-w, --balewala <PAT>...", "opt.ignore"),
     "ignore": ("-w, --balewala <PAT>...", "opt.ignore"),
     "isama": ("-i, --isama <PAT>...", "opt.include"),
+    "include": ("-i, --isama <PAT>...", "opt.include"),
     "pamagat": ("-p, --pamagat <TEXT>", "opt.title"),
     "title": ("-p, --pamagat <TEXT>", "opt.title"),
     "wika": ("-k, --wika <auto|fil|en>", "opt.lang"),

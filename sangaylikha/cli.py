@@ -54,6 +54,7 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "-i",
         "--isama",
+        "--include",
         dest="include",
         nargs="*",
         default=[],
