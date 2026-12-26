@@ -28,6 +28,47 @@ at ang proyektong ito ay sumusunod sa [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [0.6.1] — 2026-12-27
+
+### Nabago
+
+- **Minimal GNU/POSIX-style help output:**
+  - Walang decorative banners (`====`)
+  - `Paggamit:` line sa itaas (GNU convention)
+  - 2-space indent (dating 4)
+  - ALL CAPS section headers (`MGA OPSIYON`, `MGA HALIMBAWA`, etc.)
+- **Version output:** 1 line (`sangaylikha 0.6.1`) — GNU convention
+- **Quick help:** Nabawasan — tinanggal ang subtitle, SINTAKSIS block, at Notasyon
+- **Full help:** Minimal layout — tinanggal ang banner at SINTAKSIS block
+- **Option help:** `Paggamit:` line na may short/long forms
+- **Context help:** `Kasalukuyang kaayusan:` header, aligned colons,
+  kasama na ang `--isama` at `--wika`
+- **"flag" → "sagisag"** sa Filipino strings
+
+### Inayos
+
+- Error messages: consistent `Error:` prefix (kasama ang
+  `error.unknown_option` — dating walang prefix)
+- Context help: updated upang isama ang `--isama` at `--wika` na
+  bagong flags mula v0.6.0
+
+### Nadagdag
+
+- Bagong string: `help.usage_label`
+- Bagong helpers: `_usage_line()`, `_extract_usage()` sa `help.py`
+- Bagong `tests/test_help.py` (3 tests)
+
+### Tinanggal
+
+- Unused functions: `_header()`, `_syntax_block()` sa `help.py`
+- Unused strings: `help.quick.title`, `help.quick.subtitle`,
+  `help.full.title`, `ctx.title`, `help.syntax.header`,
+  `help.syntax.notation`, `version.label`, `version.python`,
+  `version.license`, `label.path`, `label.output`, `label.ignore`,
+  `label.title`, `label.gitignore`, `label.include_output`
+
+---
+
 ## [0.6.0] — 2026-12-26
 
 ### Nadagdag
