@@ -51,25 +51,6 @@ def _build_parser() -> argparse.ArgumentParser:
         default=[],
         help=i18n._("opt.ignore"),
     )
-    # --------------------------------------------------------
-    # -i, --isama — Force-include patterns (v0.6.0)
-    #
-    # BAKIT may bagong flag?
-    #   Sa dogfooding ng LundayHangin (2026-12-25), natuklasan na
-    #   hindi ma-include ang `.vscode/` (nasa DEFAULT_IGNORE).
-    #   Ang `-i .vscode` ay force-include — overrides lahat ng
-    #   ignore patterns.
-    #
-    # BAKIT `-i` (dating `--ignore` sa v0.2.1)?
-    #   Available na ang `-i` pagkatapos ng v0.3.0 (rename sa
-    #   `-w/--balewala`). Ang `isama` = Filipino para sa "include".
-    #   Natural pairing: `-w balewala` (exclude) vs `-i isama` (include).
-    #
-    # BAKIT may `--isama-resulta` na? Hindi ba conflict?
-    #   Hindi — `--isama` ay tumatanggap ng arguments (`-i foo`),
-    #   `--isama-resulta` ay boolean flag. Magkaibang argparse
-    #   entry, walang conflict. Ang name lang ay similar prefix.
-    # --------------------------------------------------------
     parser.add_argument(
         "-i",
         "--isama",
@@ -94,8 +75,8 @@ def _build_parser() -> argparse.ArgumentParser:
         help=i18n._("opt.no_gitignore"),
     )
     parser.add_argument(
-        "--isama-resulta",
-        "--include-output",
+        "--pati-resulta",
+        "--with-output",
         dest="include_output",
         action="store_true",
         help=i18n._("opt.include_output"),
