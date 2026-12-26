@@ -1,44 +1,65 @@
 """
 sangaylikha/help.py
 Help display functions.
+
+Minimal GNU/POSIX-style output (v0.6.1):
+- Walang decorative banners (====)
+- Paggamit: line sa itaas (GNU convention)
+- 2-space indent
+- ALL CAPS section headers
+- Aligned colons sa context help
 """
 
 from __future__ import annotations
 
-from sangaylikha.i18n import _
+from sangaylikha.i18n import _, get_language
 from sangaylikha.version import __version__
 
 
-def _header(title: str) -> None:
-    print()
-    print("=" * 52)
-    print(f"  {title}")
-    print("=" * 52)
-    print()
-
-
 def _flag_line(flags: str, desc: str) -> None:
-    print(f"    {flags:<28} {desc}")
+    print(f"  {flags:<28} {desc}")
 
 
-def _syntax_block() -> None:
-    print(_("help.syntax.header"))
-    print(f"    sangaylikha [{_('syntax.options')}]...")
-    print(f"    sangaylikha {{? | (-t | -h | --tulong) [{_('syntax.topic')}]}}")
+def _usage_line() -> None:
+    """Print Paggamit: line (GNU/POSIX convention)."""
+    label = _("help.usage_label")
+    opts = _("syntax.options")
+    topic = _("syntax.topic")
+    prefix = f"{label}: "
+    indent = " " * len(prefix)
+    print(f"{prefix}sangaylikha [{opts}]...")
+    print(f"{indent}sangaylikha {{? | (-t | -h | --tulong) [{topic}]}}")
     print()
-    print(_("help.syntax.notation"))
-    print()
+
+
+def _extract_usage(flags: str) -> list[str]:
+    """Extract usage forms from flags string.
+
+    Examples:
+        '-l, --landas <DIR>' → ['-l <DIR>', '--landas <DIR>']
+        '--huwag-gitignore' → ['--huwag-gitignore']
+        '-t, -h, --tulong [PAKSA]' → ['-t [PAKSA]', '-h [PAKSA]', '--tulong [PAKSA]']
+    """
+    parts = [p.strip() for p in flags.split(",")]
+    last = parts[-1]
+    placeholder = ""
+    for bracket in ("<", "["):
+        idx = last.find(bracket)
+        if idx != -1:
+            placeholder = " " + last[idx:]
+            last = last[:idx].strip()
+            parts[-1] = last
+            break
+    return [p + placeholder for p in parts]
 
 
 def print_quick_help() -> None:
-    _header(_("help.quick.title"))
-    print(f"  {_('help.quick.subtitle')}\n")
-    _syntax_block()
+    _usage_line()
     print(_("help.quick.usage_header"))
-    print("    sangaylikha")
-    print("    sangaylikha -l src/")
-    print("    sangaylikha -r docs/ESTRUKTURA.md")
-    print("    sangaylikha -k fil -l src/")
+    print("  sangaylikha")
+    print("  sangaylikha -l src/")
+    print("  sangaylikha -r docs/ESTRUKTURA.md")
+    print("  sangaylikha -k fil -l src/")
     print()
     print(_("help.quick.flags_header"))
     _flag_line("-l, --landas <DIR>", _("opt.path"))
@@ -48,17 +69,16 @@ def print_quick_help() -> None:
     _flag_line("-p, --pamagat <TEXT>", _("opt.title"))
     print()
     print(_("help.quick.more_header"))
-    print("    sangaylikha --tulong")
-    print("    sangaylikha --tulong landas")
-    print("    sangaylikha --bersiyon")
+    print("  sangaylikha --tulong")
+    print("  sangaylikha --tulong landas")
+    print("  sangaylikha --bersiyon")
     print()
 
 
 def print_full_help() -> None:
-    _header(_("help.full.title"))
+    _usage_line()
     print(_("help.full.description"))
     print()
-    _syntax_block()
     print(_("help.full.options_header"))
     _flag_line("-l, --landas <DIR>", _("opt.path"))
     _flag_line("-r, --resulta <FILE>", _("opt.output"))
@@ -73,39 +93,34 @@ def print_full_help() -> None:
     _flag_line("-t, -h, --tulong [PAKSA]", _("opt.help"))
     print()
     print(_("help.full.examples_header"))
-    print("    sangaylikha -l src/ -r docs/ESTRUKTURA.md")
-    print("    sangaylikha -k fil -l src/")
-    print("    sangaylikha --huwag-gitignore -r FULL_TREE.md")
+    print("  sangaylikha -l src/ -r docs/ESTRUKTURA.md")
+    print("  sangaylikha -k fil -l src/")
+    print("  sangaylikha --huwag-gitignore -r FULL_TREE.md")
     print()
 
 
 def print_context_help(args) -> None:
-    _header(_("ctx.title"))
     ignore = ", ".join(args.ignore) if args.ignore else _("label.none")
     gitignore = _("label.enabled") if not args.no_gitignore else _("label.disabled")
-    include = _("label.yes") if args.include_output else _("label.no")
+    include_output_value = _("label.yes") if args.include_output else _("label.no")
+    include_value = ", ".join(args.include) if args.include else _("label.none")
+    lang_value = get_language()
 
     print(_("ctx.flags_used"))
-    print(f"    {_('label.path')}: {args.path}")
-    print(f"    {_('label.output')}: {args.output}")
-    print(f"    {_('label.ignore')}: {ignore}")
-    print(f"    {_('label.title')}: {args.title or _('default.title')}")
-    print(f"    {_('label.gitignore')}: {gitignore}")
-    print(f"    {_('label.include_output')}: {include}")
+    print(f"  {'landas':<14}:  {args.path}")
+    print(f"  {'resulta':<14}:  {args.output}")
+    print(f"  {'balewala':<14}:  {ignore}")
+    print(f"  {'isama':<14}:  {include_value}")
+    print(f"  {'pamagat':<14}:  {args.title or _('default.title')}")
+    print(f"  {'.gitignore':<14}:  {gitignore}")
+    print(f"  {'isama-resulta':<14}:  {include_output_value}")
+    print(f"  {'wika':<14}:  {lang_value}")
     print()
 
 
 def print_version() -> None:
-    print()
-    print("=" * 33)
-    print("           Sangaylikha")
-    print(f"   {_('app.tagline')}")
-    print("=" * 33)
-    print()
-    print(f"{_('version.label')} :  {__version__}")
-    print(f"{_('version.python')} :  3.11+")
-    print(f"{_('version.license')} :  MIT")
-    print()
+    """1-line version output (GNU convention)."""
+    print(f"sangaylikha {__version__}")
 
 
 _OPTION_HELP: dict[str, tuple[str, str]] = {
@@ -140,6 +155,13 @@ def print_option_help(name: str) -> None:
         print(_("error.unknown_option", option=name))
         return
     flags, help_key = entry
-    _header(flags)
+    usages = _extract_usage(flags)
+    label = _("help.usage_label")
+    prefix = f"{label}: "
+    indent = " " * len(prefix)
+    print(f"{prefix}sangaylikha {usages[0]}")
+    for u in usages[1:]:
+        print(f"{indent}sangaylikha {u}")
+    print()
     print(f"  {_(help_key)}")
     print()
